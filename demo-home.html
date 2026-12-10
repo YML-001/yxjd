@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>首页 · 中南大学智慧学工</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+a{text-decoration:none;color:inherit}
+button,select{font-family:inherit}
+body{min-height:100vh;background:#e7f3fb;color:rgba(0,0,0,.85);font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;font-size:14px;line-height:1.5}
+.csu-top{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:linear-gradient(90deg,#2f86d4 0%,#4596df 42%,#5aabeb 100%);color:#fff}
+.csu-brand{display:flex;align-items:center;gap:10px}
+.csu-logo{width:42px;height:42px;border-radius:50%;border:2px solid rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;font-weight:700;background:rgba(255,255,255,.12)}
+.csu-name{font-size:20px;font-weight:700;letter-spacing:.04em;line-height:1.15}
+.csu-motto{font-size:12px;opacity:.92}
+.csu-user{display:flex;align-items:center;gap:14px}
+.who{display:flex;align-items:center;gap:8px;text-align:right}
+.who b{display:block;font-size:14px;font-weight:600;line-height:1.2}
+.who span{display:block;font-size:12px;opacity:.88}
+.avatar{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center}
+.manual{height:32px;padding:0 14px;border-radius:16px;border:1px solid rgba(255,255,255,.75);background:transparent;color:#fff;cursor:pointer;font-size:13px}
+.manual:hover{background:rgba(255,255,255,.15)}
+.csu-nav{height:46px;display:flex;align-items:center;gap:28px;padding:0 28px;background:#fff;border-bottom:1px solid #e6eef5;overflow:auto}
+.csu-nav a{color:#333;font-size:14px;position:relative;padding:12px 0;white-space:nowrap}
+.csu-nav a.on{color:#2a8dc7;font-weight:600}
+.csu-nav a.on:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#2a8dc7}
+.wrap{max-width:1180px;margin:0 auto;padding:14px 16px 28px}
+.notice{display:flex;align-items:flex-start;gap:8px;background:#fffbe6;border:1px solid #ffe58f;color:#8d6e00;border-radius:4px;padding:8px 12px;font-size:13px;line-height:1.7}
+.notice i{margin-top:3px;color:#faad14}
+.banner{margin-top:12px;height:168px;border-radius:8px;overflow:hidden;background:linear-gradient(180deg,#d9f1ff 0%,#b7e3fb 42%,#8fd0f2 100%);position:relative;box-shadow:0 1px 4px rgba(42,141,199,.08)}
+.banner svg{width:100%;height:100%;display:block}
+.slogan{position:absolute;right:7%;top:42px;text-align:left;color:#2a8dc7}
+.slogan h2{font-size:28px;font-weight:700;letter-spacing:.12em}
+.slogan p{margin-top:8px;letter-spacing:.42em;font-size:14px;color:#3d94cc}
+.greet{margin-top:12px;background:#fff;border-radius:8px;padding:16px 18px;display:flex;align-items:center;gap:18px;box-shadow:0 1px 4px rgba(15,23,42,.04)}
+.greet-copy{width:240px;flex:none}
+.greet-copy b{color:#2a8dc7;font-size:16px}
+.greet-copy p{margin-top:6px;color:#8c8c8c;font-size:12px;line-height:1.7}
+.stats{flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.stat{text-align:center}
+.bubble{width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:16px}
+.stat .lb{margin-top:6px;font-size:12px;color:#666}
+.stat .num{color:#fa8c16;font-weight:700;font-size:16px;line-height:1.2}
+.stat .unit{display:block;color:#bfbfbf;font-size:12px}
+.profile{margin-top:12px;background:linear-gradient(90deg,#2f86d4,#49a0e4);color:#fff;border-radius:8px;padding:14px 18px;display:flex;align-items:center;gap:16px}
+.profile .pa{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:20px}
+.profile .pn b{display:block;font-size:16px}
+.profile .pn span{font-size:12px;opacity:.9}
+.pcenter{margin-left:auto;background:linear-gradient(90deg,#ff7a9c,#ff5c8a);color:#fff;border:none;border-radius:16px;height:32px;padding:0 14px;cursor:pointer}
+.pinfo{display:flex;gap:22px;font-size:13px}
+.pinfo i{margin-right:6px;opacity:.9}
+.apps{margin-top:12px;background:#fff;border-radius:8px;padding:16px 18px 20px;box-shadow:0 1px 4px rgba(15,23,42,.04)}
+.apps h3{font-size:16px;font-weight:600;margin-bottom:16px}
+.apps h3:after{content:"";display:block;width:28px;height:3px;background:#2a8dc7;border-radius:2px;margin-top:6px}
+.app-row{display:flex;gap:28px;padding:8px 8px 0}
+.app-ico{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px}
+.foot{text-align:center;color:#98a8b5;font-size:12px;padding:18px 0 8px}
+
+.credit-card{position:fixed;right:28px;bottom:28px;z-index:3000;width:380px;max-width:calc(100vw - 32px);background:#fff;border-radius:18px;border-left:8px solid #2563eb;box-shadow:0 12px 40px rgba(15,23,42,.16);padding:20px 22px 16px 18px}
+.credit-card h2{font-size:18px;font-weight:700;color:#0f172a;line-height:1.3}
+.credit-gap{margin-top:10px;color:#dc2626;font-size:16px;font-weight:700}
+.credit-row{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;font-size:16px;color:#0f172a}
+.credit-row b{font-weight:700}
+.credit-row .ok{color:#16a34a}
+.credit-row .bad{color:#dc2626}
+.credit-note{margin-top:12px;color:#64748b;font-size:13px;line-height:1.65}
+.credit-ops{display:flex;align-items:center;gap:16px;margin-top:14px}
+.credit-ops a{color:#2563eb;font-size:14px}
+.credit-ops a:hover{color:#1d4ed8}
+.credit-ops button{border:none;background:none;padding:0;color:#64748b;font-size:14px;cursor:pointer;font-family:inherit}
+.credit-ops button:hover{color:#334155}
+.credit-card.is-hidden{display:none}
+</style>
+</head>
+<body>
+<header class="csu-top">
+  <div class="csu-brand">
+    <div class="csu-logo">学</div>
+    <div>
+      <div class="csu-name">中南大学智慧学工</div>
+      <div class="csu-motto">知行合一 · 经世致用</div>
+    </div>
+  </div>
+  <div class="csu-user">
+    <div class="who">
+      <div class="avatar"><i class="fa-solid fa-user"></i></div>
+      <div><b>学工系统管理员</b><span>超级管理员</span></div>
+    </div>
+    <button type="button" class="manual"><i class="fa-regular fa-file-lines"></i> 操作手册</button>
+  </div>
+</header>
+<nav class="csu-nav">
+  <a class="on" href="demo-home.html">首页</a>
+  <a href="demo-home.html">迎新管理</a>
+  <a href="demo-home.html">我的待办</a>
+  <a href="demo-home.html">基础学科成长档案</a>
+  <a href="demo-home.html">个人信息</a>
+  <a href="demo-home.html">数据统计</a>
+  <a href="demo-home.html">学生事务管理</a>
+  <a href="demo-counselor-detail.html">学工队伍建设</a>
+  <a href="demo-home.html">武装部工作</a>
+</nav>
+<div class="wrap">
+  <div class="notice">
+    <i class="fa-solid fa-circle-exclamation"></i>
+    <div>温馨提示：当前系统刚上线，部分功能可能不稳定。遇到页面报错、提交失败等问题，可致电技术人员（工作时间 9:00-18:00）：17674500432，17680312054，18797907807（紧急报校问题），或者加入 QQ 反馈群：1198867745，我们将收集意见持续优化系统。</div>
+  </div>
+  <div class="banner">
+    <svg viewBox="0 0 1180 168" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#e7f7ff"/>
+          <stop offset="1" stop-color="#b7e4f8"/>
+        </linearGradient>
+      </defs>
+      <rect width="1180" height="168" fill="url(#sky)"/>
+      <path d="M0 92 C80 70 140 78 210 88 C280 98 320 60 400 72 C470 82 520 50 610 70 L610 168 L0 168 Z" fill="#9fd4ef"/>
+      <path d="M180 96 C260 78 340 90 430 84 C520 78 560 58 660 74 L660 168 L180 168 Z" fill="#c5e7f7"/>
+      <path d="M0 128 C120 118 220 124 340 120 C460 116 560 126 700 118 L700 168 L0 168 Z" fill="#7ec8ea"/>
+      <rect x="0" y="132" width="520" height="36" fill="#5eb6df"/>
+      <g fill="#6b4423" stroke="#6b4423" stroke-width="1.2">
+        <path d="M70 150 L70 96 M62 108 L70 96 L78 108 M58 118 L82 118 M60 128 L80 128" fill="none"/>
+        <path d="M130 150 L130 88 M118 104 L130 88 L142 104 M114 116 L146 116 M116 128 L144 128" fill="none"/>
+        <path d="M200 150 L200 100 M192 112 L200 100 L208 112" fill="none"/>
+      </g>
+      <g>
+        <rect x="36" y="138" width="250" height="6" fill="#f4e2c4"/>
+        <path d="M36 138 L48 128 L60 138 L72 128 L84 138 L96 128 L108 138 L120 128 L132 138 L144 128 L156 138 L168 128 L180 138 L192 128 L204 138 L216 128 L228 138 L240 128 L252 138 L264 128 L276 138 L286 132" fill="none" stroke="#e7d3ae" stroke-width="3"/>
+      </g>
+      <g transform="translate(300 78)">
+        <polygon points="40,8 8,36 72,36" fill="#e25b5b"/>
+        <polygon points="40,0 14,22 66,22" fill="#c94545"/>
+        <rect x="28" y="36" width="6" height="28" fill="#f2d2a2"/>
+        <rect x="46" y="36" width="6" height="28" fill="#f2d2a2"/>
+        <rect x="20" y="62" width="40" height="6" fill="#e7c48a"/>
+        <rect x="36" y="28" width="8" height="14" fill="#f7e7b0"/>
+      </g>
+      <ellipse cx="250" cy="146" rx="18" ry="6" fill="#2c2c2c"/>
+      <path d="M236 142 Q232 132 242 136" fill="none" stroke="#2c2c2c" stroke-width="2"/>
+      <ellipse cx="430" cy="150" rx="20" ry="6" fill="#1c1c1c"/>
+      <path d="M446 146 Q454 134 442 138" fill="none" stroke="#1c1c1c" stroke-width="2"/>
+      <circle cx="470" cy="142" r="7" fill="#f4a7c2"/>
+      <rect x="468" y="148" width="2" height="10" fill="#3d9a4a"/>
+    </svg>
+    <div class="slogan">
+      <h2>知行合一　经世致用</h2>
+      <p>向善 求真 唯美 有容</p>
+    </div>
+  </div>
+  <section class="greet">
+    <div class="greet-copy">
+      <b>hi 学老师~</b>
+      <p>以专业能力保障教学秩序，用高效管理助力校园发展，辛苦了！</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="bubble" style="background:#5b8ff9"><i class="fa-solid fa-user-tie"></i></span><div class="lb">带班总数</div><div class="num">0</div><span class="unit">个班级</span></div>
+      <div class="stat"><span class="bubble" style="background:#5ad8a6"><i class="fa-solid fa-user-graduate"></i></span><div class="lb">学生人数</div><div class="num">0</div><span class="unit">个学生</span></div>
+      <div class="stat"><span class="bubble" style="background:#f6bd16"><i class="fa-solid fa-house"></i></span><div class="lb">生活困难</div><div class="num">0</div><span class="unit">个学生</span></div>
+      <div class="stat"><span class="bubble" style="background:#6dc8ec"><i class="fa-solid fa-book"></i></span><div class="lb">学业困难</div><div class="num">0</div><span class="unit">个学生</span></div>
+      <div class="stat"><span class="bubble" style="background:#ff9d4d"><i class="fa-solid fa-heart"></i></span><div class="lb">心理关注</div><div class="num">0</div><span class="unit">个学生</span></div>
+      <div class="stat"><span class="bubble" style="background:#5b8ff9"><i class="fa-solid fa-people-group"></i></span><div class="lb">少数民族学生</div><div class="num">0</div><span class="unit">个学生</span></div>
+    </div>
+  </section>
+  <section class="profile">
+    <div class="pa"><i class="fa-solid fa-user"></i></div>
+    <div class="pn"><b>学工系统管理员</b><span>计算机学院</span></div>
+    <button type="button" class="pcenter">个人中心</button>
+    <div class="pinfo">
+      <span><i class="fa-regular fa-id-card"></i>工号：17674500432</span>
+      <span><i class="fa-solid fa-phone"></i>电话：17674500432</span>
+    </div>
+  </section>
+  <section class="apps">
+    <h3>应用中心</h3>
+    <div class="app-row">
+      <div class="app-ico" style="background:#ff85c0"><i class="fa-solid fa-chart-pie"></i></div>
+      <div class="app-ico" style="background:#ff9f43"><i class="fa-solid fa-display"></i></div>
+      <div class="app-ico" style="background:#4dabf7"><i class="fa-solid fa-users"></i></div>
+      <div class="app-ico" style="background:#5c7cfa"><i class="fa-solid fa-briefcase"></i></div>
+      <div class="app-ico" style="background:#22b8cf"><i class="fa-solid fa-user"></i></div>
+      <div class="app-ico" style="background:#51cf66"><i class="fa-solid fa-user-group"></i></div>
+      <div class="app-ico" style="background:#748ffc"><i class="fa-solid fa-table-cells"></i></div>
+    </div>
+  </section>
+  <div class="foot">© 2026 中南大学 版权所有　湘ICP备05005659号-1　<a href="index.html" style="color:#2a8dc7">返回演示导航</a></div>
+</div>
+
+<aside class="credit-card" id="credit-card" role="dialog" aria-labelledby="credit-title">
+  <h2 id="credit-title">学分提醒</h2>
+  <p class="credit-gap">2025-2026学年还差 8 分</p>
+  <div class="credit-row"><span>总分</span><b class="bad">16 / 24</b></div>
+  <div class="credit-row"><span>政治素养</span><b class="ok">8 / 8</b></div>
+  <div class="credit-row"><span>业务精进</span><b class="bad">6 / 8</b></div>
+  <div class="credit-row"><span>选修</span><b class="bad">2 / 8</b></div>
+  <p class="credit-note">已达标不再弹出。校外挂职在「不予考核」时段内也不弹出。具体文字以后再定。</p>
+  <div class="credit-ops">
+    <a href="demo-counselor-detail.html?person=T20190034">查看详情</a>
+    <button type="button" id="btn-week">本周不再提醒</button>
+    <button type="button" id="btn-close">关闭</button>
+  </div>
+</aside>
+<script>
+(function () {
+  var card = document.getElementById("credit-card");
+  function close() { card.classList.add("is-hidden"); }
+  document.getElementById("btn-close").addEventListener("click", close);
+  document.getElementById("btn-week").addEventListener("click", close);
+})();
+</script>
+</body>
+</html>

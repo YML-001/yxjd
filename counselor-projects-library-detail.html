@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文库详情 · 辅导员培训研修</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style>
+*{margin:0;padding:0;box-sizing:border-box}a{text-decoration:none;color:inherit}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;display:flex;min-height:100vh;background:#f8fafc;color:#0f172a;font-size:14px;line-height:1.5}
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:220px;background:#fff;border-right:1px solid #e2e8f0;display:flex;flex-direction:column;z-index:50}
+.s-brand{height:56px;display:flex;align-items:center;gap:10px;padding:0 20px;border-bottom:1px solid #e2e8f0}
+.s-logo{width:32px;height:32px;border-radius:8px;background:#2563eb;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px}
+.s-label{font-size:11px;font-weight:600;color:#94a3b8;padding:12px 24px 4px;letter-spacing:.05em}
+.sidebar nav{flex:1;padding:4px 8px}
+.ni{display:flex;align-items:center;gap:10px;padding:8px 16px;border-radius:8px;font-size:13px;color:#475569;margin-bottom:2px}
+.ni:hover{background:#f1f5f9}.ni.on{background:#eff6ff;color:#2563eb;font-weight:500}
+.ni i{width:20px;text-align:center;color:#94a3b8;font-size:14px}.ni.on i{color:#2563eb}
+.s-foot{padding:12px 20px;border-top:1px solid #e2e8f0;font-size:12px;color:#94a3b8}
+.main{margin-left:220px;flex:1;min-width:0}
+.topbar{height:56px;border-bottom:1px solid #e2e8f0;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:40}
+.topbar h1{font-size:15px;font-weight:600}
+.t-user{font-size:13px;color:#64748b;display:flex;align-items:center;gap:8px}
+.t-avatar{width:32px;height:32px;border-radius:50%;background:#dbeafe;display:flex;align-items:center;justify-content:center}
+.t-avatar i{color:#2563eb;font-size:12px}
+.page{padding:24px 28px;max-width:900px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:8px;font-size:13px;font-weight:500;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.btn-p{background:#2563eb;color:#fff}.btn-p:hover{background:#1d4ed8}
+.btn-o{background:#fff;color:#334155;border-color:#e2e8f0}.btn-o:hover{background:#f8fafc}
+.badge{display:inline-flex;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:500}
+.b-bl{background:#dbeafe;color:#1d4ed8}.b-gn{background:#d1fae5;color:#059669}.b-rd{background:#fee2e2;color:#dc2626}
+.b-pu{background:#ede9fe;color:#7c3aed}.b-or{background:#ffedd5;color:#ea580c}
+.bc{display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:20px}
+.bc a{color:#64748b}.bc a:hover{color:#2563eb}.bc span{color:#0f172a;font-weight:500}.bc i{font-size:10px;color:#cbd5e1}
+.dc{background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden}
+.dc-h{padding:20px 24px;border-bottom:1px solid #f1f5f9;display:flex;align-items:center;gap:16px}
+.dc-av{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px}
+.dc-b{padding:24px}
+.dc-f{padding:16px 24px;border-top:1px solid #f1f5f9;display:flex;justify-content:flex-end;gap:8px}
+.dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.dl-full{grid-column:1/-1}
+.dl-label{font-size:12px;color:#64748b;margin-bottom:2px}
+.dl-val{font-size:14px;font-weight:500}
+  .scope{margin:0 0 16px;padding:10px 14px;border-radius:8px;background:#eff6ff;border:1px solid #dbeafe;color:#1e40af;font-size:13px}
+.alert{padding:12px 14px;border-radius:8px;margin-bottom:16px;font-size:13px;line-height:1.6}
+.alert-warn{background:#fffbeb;border:1px solid #fcd34d;color:#92400e}
+.alert-info{background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af}
+.year-note{font-size:12px;color:#64748b;margin:-6px 0 14px}
+.mini{font-size:12px;color:#64748b}
+.scope{margin:0 0 16px;padding:10px 14px;border-radius:8px;background:#eff6ff;border:1px solid #dbeafe;color:#1e40af;font-size:13px}
+
+
+.btn-s,.radio-g label{white-space:nowrap}
+th{white-space:nowrap}
+.page{overflow-x:auto}
+
+/* 正式环境视觉：中南大学智慧学工 */
+body{display:flex;flex-direction:column;min-height:100vh;background:#eef5fb;color:rgba(0,0,0,.85);font-family:OPPOSans,"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px}
+.csu-top{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:linear-gradient(90deg,#2f86d4 0%,#4596df 42%,#5aabeb 100%);color:#fff;flex:none}
+.csu-brand{display:flex;align-items:center;gap:10px}
+.csu-logo{width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;font-weight:700}
+.csu-name{font-size:20px;font-weight:700;letter-spacing:.04em;line-height:1.15}
+.csu-motto{font-size:12px;opacity:.9}
+.csu-nav{height:46px;display:flex;align-items:center;gap:26px;padding:0 28px;background:#fff;border-bottom:1px solid #e6eef5;flex:none}
+.csu-nav a{color:#333;font-size:14px;position:relative;padding:12px 0}
+.csu-nav a.on{color:#2a8dc7;font-weight:600}
+.csu-nav a.on:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#2a8dc7}
+.csu-frame{display:flex;flex:1;min-height:0;align-items:stretch}
+.sidebar{position:static !important;width:210px;flex:none;margin:12px 0 12px 12px;height:auto;background:#458fd8;border:none;border-radius:6px;color:#fff}
+.s-brand{display:none}
+.s-label{color:rgba(255,255,255,.85);padding:14px 16px 6px;font-size:12px}
+.ni{color:rgba(255,255,255,.95);border-radius:4px;margin:2px 8px}
+.ni i{color:rgba(255,255,255,.9)}
+.ni:hover{background:rgba(255,255,255,.12);color:#fff}
+.ni.on{background:rgba(255,255,255,.22);color:#fff;font-weight:600}
+.ni.on i{color:#fff}
+.s-foot{border-top:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.85)}
+.s-foot a{color:rgba(255,255,255,.9) !important}
+.main{margin-left:0;background:transparent;padding:12px 16px 16px 12px}
+.topbar{height:auto;padding:0 0 10px;background:transparent;border:none;position:static}
+.topbar h1{font-size:16px;color:#2a8dc7}
+.t-user{position:fixed;top:0;right:22px;height:64px;color:#fff;z-index:30}
+.t-avatar{background:rgba(255,255,255,.2) !important}
+.t-avatar i{color:#fff !important}
+.page{padding:0;max-width:none;background:transparent}
+.btn{border-radius:3px}
+.btn-p{background:#2a8dc7;border-color:#2a8dc7}
+.btn-p:hover{background:#227db3}
+.btn-o{background:#fff;color:#666;border-color:#d2d2d2}
+.btn-o:hover{color:#2a8dc7;border-color:#2a8dc7;background:#fff}
+table{border:1px solid #d6eaf9;border-radius:6px;background:#fff}
+th{background:#d6eaf9 !important;color:#2a8dc7 !important;text-transform:none;letter-spacing:0;font-size:13px}
+td{font-size:13px;color:rgba(0,0,0,.85)}
+tbody tr:hover{background:#f3f9fd}
+.fc,.dc{border:1px solid #d6eaf9;border-radius:6px;box-shadow:none}
+.tabs{border-bottom-color:#d6eaf9}
+.tab.on{color:#2a8dc7;border-bottom-color:#2a8dc7}
+.welcome{background:#fff !important;color:#333 !important;border:1px solid #d6eaf9;border-radius:6px}
+.welcome h2{color:#2a8dc7}
+.welcome p{color:#666 !important;opacity:1 !important}
+.scard{background:#fff !important;color:#333 !important;border:1px solid #d6eaf9;border-radius:6px;box-shadow:none}
+.scard .sl{color:#666;opacity:1}
+.scard .sn{color:#2a8dc7}
+.sc-gn .sn{color:#16b777}
+.sc-rd .sn{color:#ff5722}
+.sc-am .sn{color:#d48806}
+.badge{border-radius:3px}
+input,select,.fl,.sb input,.fd input,.fd select,.fd textarea{border-color:#d9d9d9;border-radius:3px}
+input:focus,select:focus,.fd input:focus,.fd select:focus,.fd textarea:focus{border-color:#2a8dc7;box-shadow:0 0 0 2px rgba(42,141,199,.15)}
+.scope,.alert-info{background:#eaf4f9;border-color:#d6eaf9;color:#2a8dc7}
+.modal{border-radius:6px}
+.card,.ql a{border-color:#d6eaf9;border-radius:6px}
+
+.year-note{margin:0 0 12px !important;line-height:1.7;white-space:normal;position:relative;z-index:1}
+.page{overflow:visible !important}
+.topbar{min-height:28px;margin-bottom:8px}
+.topbar h1{line-height:1.4}
+th{white-space:normal !important}
+table,.fc,.dc{overflow:visible !important}
+.main{min-width:0}
+.csu-name,.csu-motto,.t-user,.ni,.scope,.alert,.mini{white-space:normal}
+.csu-top{overflow:visible}
+.t-user{max-width:280px}
+
+/* csu-op-modal: 对齐正式环境 el-dialog。rem 按 1920 设计宽换算成 px（1rem=192px） */
+.csu-top,.csu-nav{position:relative;z-index:120}
+.t-user{z-index:130 !important}
+.modal-mask{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.5);display:flex;align-items:flex-start;justify-content:center;padding:15vh 16px 50px;overflow:auto}
+.modal{position:relative;width:min(900px,100%);flex:none;background:#fff;border-radius:12px;box-shadow:0 10px 20px 10px rgba(0,0,0,.05);padding:16px 0;max-height:calc(100vh - 15vh - 50px);overflow:hidden;display:flex;flex-direction:column;color:#303133}
+.modal .fc,.modal .dc,.modal>article.dc{border:none !important;border-radius:0 !important;box-shadow:none !important;background:transparent !important;display:flex;flex-direction:column;min-height:0;flex:1 1 auto;overflow:visible !important}
+.modal:has(>.year-note)>.dc,.modal:has(>.alert)>.fc{display:contents}
+.modal>.year-note,.modal>.alert{order:2;flex:none;margin:0 20px 0 !important}
+.modal .fc-h,.modal .dc-h{order:1;flex:none;display:flex;align-items:center;gap:12px;padding:0 48px 16px 16px;margin:0;border-bottom:1px solid #c8cad1;background:transparent;min-height:24px;color:#303133}
+.modal .fc-h h2,.modal .dc-h h2{font-size:18px;font-weight:700;line-height:24px;color:#303133;margin:0}
+.modal .fc-b,.modal .dc-b{order:3;flex:1 1 auto;min-height:0;overflow:auto;margin:20px 0;padding:0 20px}
+.modal .fc-f,.modal .dc-f{order:4;flex:none;display:flex;justify-content:flex-end;align-items:center;gap:10px;margin:0;padding:16px 16px 0;border-top:1px solid #c8cad1;background:transparent}
+.modal .fc-f .btn,.modal .dc-f .btn{height:32px;padding:0 15px;border-radius:4px;font-size:14px;font-weight:500;line-height:1;box-sizing:border-box}
+.modal .fc-f .btn-p,.modal .dc-f .btn-p{background:#2a8dc7;border:1px solid #2a8dc7;color:#fff}
+.modal .fc-f .btn-p:hover,.modal .dc-f .btn-p:hover{background:#227db3;border-color:#227db3}
+.modal .fc-f .btn-o,.modal .dc-f .btn-o{background:#fff;color:#606266;border:1px solid #dcdfe6}
+.modal .fc-f .btn-o:hover,.modal .dc-f .btn-o:hover{color:#2a8dc7;border-color:#2a8dc7;background:#fff}
+.modal-x{position:absolute;top:0;right:0;z-index:2;width:48px;height:48px;margin:0;padding:0;display:flex;align-items:center;justify-content:center;background:transparent;border:none;color:#909399;font-size:18px;font-weight:400;line-height:1;cursor:pointer;text-decoration:none}
+.modal-x:hover{color:#2a8dc7}
+.acts{display:flex;align-items:center;justify-content:flex-end;gap:12px}
+a.op-link,button.op-link{display:inline;background:transparent !important;border:none !important;box-shadow:none !important;color:#2a8dc7 !important;padding:0 !important;height:auto !important;min-height:0 !important;border-radius:0 !important;font-size:13px;font-weight:400;line-height:22px;cursor:pointer;font-family:inherit}
+a.op-link:hover,button.op-link:hover{color:#2378ad !important}
+.uz{border:1px solid #c7e1f0;border-radius:4px;background:#f8fbff;padding:16px;text-align:left;color:#627079;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.attach-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;width:72px;height:72px;border:1px dashed #c7e1f0;border-radius:6px;background:#fff;color:#627079;font-size:12px;line-height:1.2;gap:4px;flex:none;cursor:pointer;box-sizing:border-box}
+.attach-btn i{font-size:20px;display:block;margin:0;color:inherit}
+.attach-btn:hover{border-color:#409eff;color:#409eff}
+.attach-tip{font-size:13px;color:#909399;margin:0;line-height:1.6;flex:1;min-width:160px}
+.attach-list{flex:1 1 100%}
+.attach-item{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid #c7e1f0;border-radius:6px;background:#fff}
+.fj-icon{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:6px;font-size:11px;font-weight:700;color:#fff;background:#909399;flex:none}
+.fj-icon--xls{background:#16b777}
+.fj-icon--pdf{background:#e74c3c}
+.fj-icon--doc{background:#2980b9}
+.attach-item__name{font-size:14px;font-weight:500;color:#1e323f}
+.attach-item__size{font-size:12px;color:#909399;margin-top:2px}
+.file-item{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#fff;border:1px solid #c7e1f0;border-radius:6px;margin-bottom:8px;font-size:13px;color:#1e323f}
+.file-item i{color:#2a8dc7}
+.img-placeholder{width:72px;height:72px;background:#fff;border:1px dashed #c7e1f0;border-radius:6px;color:#627079}
+
+.ni-drop{margin:2px 8px}
+.ni-sum{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px 16px;border-radius:4px;color:rgba(255,255,255,.95);font-size:13px}
+.ni-sum::-webkit-details-marker{display:none}
+.ni-sum i:first-child{width:20px;text-align:center;color:rgba(255,255,255,.9);font-size:14px}
+.ni-sum:hover{background:rgba(255,255,255,.12);color:#fff}
+.ni-caret{margin-left:auto;font-size:11px;opacity:.9;transition:transform .15s ease}
+.ni-drop[open]>.ni-sum .ni-caret{transform:rotate(90deg)}
+.ni-sub-a{display:block;margin:2px 0;padding:8px 12px 8px 46px;border-radius:4px;color:rgba(255,255,255,.95);font-size:13px}
+.ni-sub-a:hover{background:rgba(255,255,255,.12);color:#fff}
+.ni-sub-a.on{background:rgba(255,255,255,.22);color:#fff;font-weight:600}
+</style>
+</head>
+<body>
+<header class="csu-top"><div class="csu-brand"><div class="csu-logo">学</div><div><div class="csu-name">中南大学智慧学工</div><div class="csu-motto">知行合一 · 经世致用</div></div></div></header>
+<nav class="csu-nav"><a href="index.html">首页</a><a href="#">迎新管理</a><a href="#">我的待办</a><a href="#">个人信息</a><a href="#">数据统计</a><a href="#">学生事务管理</a><a class="on" href="#">学工队伍建设</a></nav>
+<div class="csu-frame">
+  <aside class="sidebar">
+    <div class="s-brand"><div class="s-logo">学</div><span style="font-weight:600;font-size:14px">智慧学工</span></div>
+    <div class="s-label">辅导员研修基地</div>
+    <nav>
+                  <a href="counselor-experts.html" class="ni"><i class="fa-solid fa-user-tie"></i>师资库建设</a>
+      <details class="ni-drop"><summary class="ni-sum"><i class="fa-solid fa-chalkboard-user"></i><span>培训记录</span><i class="fa-solid fa-angle-right ni-caret"></i></summary><div class="ni-sub"><a class="ni-sub-a" href="counselor-training.html">培训活动</a><a class="ni-sub-a" href="counselor-credit-records.html">学分记录</a><a class="ni-sub-a" href="counselor-credit-apply.html">学分申报</a></div></details>
+      <a href="counselor-credits.html" class="ni"><i class="fa-solid fa-graduation-cap"></i>培训学分管理</a>
+      <a href="counselor-projects-cases.html" class="ni on"><i class="fa-solid fa-folder-open"></i>项目库</a>
+      <a href="counselor-competition.html" class="ni"><i class="fa-solid fa-trophy"></i>荣誉库</a>
+    </nav>
+    <div class="s-foot"><a href="index.html" style="color:#64748b">切换角色</a></div>
+  </aside>
+  <div class="main">
+    <div class="topbar">
+      <h1>项目库 · 文库</h1>
+      <div class="t-user">
+        <span>辅导员 · 张三</span>
+        <div class="t-avatar"><i class="fa-solid fa-user"></i></div>
+      </div>
+    </div>
+    <div class="page">
+      <div class="bc">
+        <a href="counselor-projects-library.html">文库</a>
+        <i class="fa-solid fa-chevron-right"></i>
+        <span>文库详情</span>
+      </div>
+      <div class="modal-mask"><div class="modal"><div class="dc">
+        <div class="dc-h">
+          <div class="dc-av" style="background:#dbeafe;color:#2563eb">
+            <i class="fa-solid fa-book"></i>
+          </div>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <span style="font-size:18px;font-weight:700">辅导员培训课程资源库建设</span>
+              <span class="badge b-or">省部级</span>
+            </div>
+          </div>
+        <a class="modal-x" href="counselor-projects-library.html" title="关闭">×</a></div>
+        <div class="dc-b">
+          <div class="dl-grid">
+            <div class="dl-full">
+              <div class="dl-label">项目名称</div>
+              <div class="dl-val">辅导员培训课程资源库建设</div>
+            </div>
+            <div>
+              <div class="dl-label">项目级别</div>
+              <div class="dl-val">省部级</div>
+            </div>
+            <div>
+              <div class="dl-label">项目编号</div>
+              <div class="dl-val">HN2024-LIB001</div>
+            </div>
+            <div>
+              <div class="dl-label">批准部门</div>
+              <div class="dl-val">湖南省教育厅</div>
+            </div>
+            <div>
+              <div class="dl-label">起始时间</div>
+              <div class="dl-val">2024-06-01</div>
+            </div>
+            <div>
+              <div class="dl-label">结束时间</div>
+              <div class="dl-val">2026-05-31</div>
+            </div>
+            <div>
+              <div class="dl-label">实到经费</div>
+              <div class="dl-val">5万元</div>
+            </div>
+            <div>
+              <div class="dl-label">本人位次</div>
+              <div class="dl-val">主持</div>
+            </div>
+            <div>
+              <div class="dl-label">上传人</div>
+              <div class="dl-val">王建国</div>
+            </div>
+            <div>
+              <div class="dl-label">工号</div>
+              <div class="dl-val">T20160078</div>
+            </div>
+            <div>
+              <div class="dl-label">上传时间</div>
+              <div class="dl-val">2024-06-10</div>
+            </div>
+          </div>
+        </div>
+        <div class="dc-f">
+          <a href="counselor-projects-library.html" class="btn btn-o">返回列表</a>
+          
+        </div>
+      </div></div></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

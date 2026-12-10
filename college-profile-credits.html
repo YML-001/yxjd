@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><title>培训研修学分</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f8fafc;color:#0f172a}
+.top{height:52px;background:#1d4ed8;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+.top a{color:#fff;font-size:13px}
+.page{padding:24px;max-width:980px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e2e8f0}
+th,td{padding:10px 12px;text-align:left;font-size:13px;border-bottom:1px solid #f1f5f9}
+th{background:#dbeafe;color:#1e3a8a}
+.note{font-size:12px;color:#64748b}
+
+.btn-s,.radio-g label{white-space:nowrap}
+th{white-space:nowrap}
+.page{overflow-x:auto}
+
+/* csu-op-modal: 对齐正式环境 el-dialog。rem 按 1920 设计宽换算成 px（1rem=192px） */
+.csu-top,.csu-nav{position:relative;z-index:120}
+.t-user{z-index:130 !important}
+.modal-mask{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.5);display:flex;align-items:flex-start;justify-content:center;padding:15vh 16px 50px;overflow:auto}
+.modal{position:relative;width:min(900px,100%);flex:none;background:#fff;border-radius:12px;box-shadow:0 10px 20px 10px rgba(0,0,0,.05);padding:16px 0;max-height:calc(100vh - 15vh - 50px);overflow:hidden;display:flex;flex-direction:column;color:#303133}
+.modal .fc,.modal .dc,.modal>article.dc{border:none !important;border-radius:0 !important;box-shadow:none !important;background:transparent !important;display:flex;flex-direction:column;min-height:0;flex:1 1 auto;overflow:visible !important}
+.modal:has(>.year-note)>.dc,.modal:has(>.alert)>.fc{display:contents}
+.modal>.year-note,.modal>.alert{order:2;flex:none;margin:0 20px 0 !important}
+.modal .fc-h,.modal .dc-h{order:1;flex:none;display:flex;align-items:center;gap:12px;padding:0 48px 16px 16px;margin:0;border-bottom:1px solid #c8cad1;background:transparent;min-height:24px;color:#303133}
+.modal .fc-h h2,.modal .dc-h h2{font-size:18px;font-weight:700;line-height:24px;color:#303133;margin:0}
+.modal .fc-b,.modal .dc-b{order:3;flex:1 1 auto;min-height:0;overflow:auto;margin:20px 0;padding:0 20px}
+.modal .fc-f,.modal .dc-f{order:4;flex:none;display:flex;justify-content:flex-end;align-items:center;gap:10px;margin:0;padding:16px 16px 0;border-top:1px solid #c8cad1;background:transparent}
+.modal .fc-f .btn,.modal .dc-f .btn{height:32px;padding:0 15px;border-radius:4px;font-size:14px;font-weight:500;line-height:1;box-sizing:border-box}
+.modal .fc-f .btn-p,.modal .dc-f .btn-p{background:#2a8dc7;border:1px solid #2a8dc7;color:#fff}
+.modal .fc-f .btn-p:hover,.modal .dc-f .btn-p:hover{background:#227db3;border-color:#227db3}
+.modal .fc-f .btn-o,.modal .dc-f .btn-o{background:#fff;color:#606266;border:1px solid #dcdfe6}
+.modal .fc-f .btn-o:hover,.modal .dc-f .btn-o:hover{color:#2a8dc7;border-color:#2a8dc7;background:#fff}
+.modal-x{position:absolute;top:0;right:0;z-index:2;width:48px;height:48px;margin:0;padding:0;display:flex;align-items:center;justify-content:center;background:transparent;border:none;color:#909399;font-size:18px;font-weight:400;line-height:1;cursor:pointer;text-decoration:none}
+.modal-x:hover{color:#2a8dc7}
+.acts{display:flex;align-items:center;justify-content:flex-end;gap:12px}
+a.op-link,button.op-link{display:inline;background:transparent !important;border:none !important;box-shadow:none !important;color:#2a8dc7 !important;padding:0 !important;height:auto !important;min-height:0 !important;border-radius:0 !important;font-size:13px;font-weight:400;line-height:22px;cursor:pointer;font-family:inherit}
+a.op-link:hover,button.op-link:hover{color:#2378ad !important}
+.uz{border:1px solid #c7e1f0;border-radius:4px;background:#f8fbff;padding:16px;text-align:left;color:#627079;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.attach-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;width:72px;height:72px;border:1px dashed #c7e1f0;border-radius:6px;background:#fff;color:#627079;font-size:12px;line-height:1.2;gap:4px;flex:none;cursor:pointer;box-sizing:border-box}
+.attach-btn i{font-size:20px;display:block;margin:0;color:inherit}
+.attach-btn:hover{border-color:#409eff;color:#409eff}
+.attach-tip{font-size:13px;color:#909399;margin:0;line-height:1.6;flex:1;min-width:160px}
+.attach-list{flex:1 1 100%}
+.attach-item{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid #c7e1f0;border-radius:6px;background:#fff}
+.fj-icon{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:6px;font-size:11px;font-weight:700;color:#fff;background:#909399;flex:none}
+.fj-icon--xls{background:#16b777}
+.fj-icon--pdf{background:#e74c3c}
+.fj-icon--doc{background:#2980b9}
+.attach-item__name{font-size:14px;font-weight:500;color:#1e323f}
+.attach-item__size{font-size:12px;color:#909399;margin-top:2px}
+.file-item{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#fff;border:1px solid #c7e1f0;border-radius:6px;margin-bottom:8px;font-size:13px;color:#1e323f}
+.file-item i{color:#2a8dc7}
+.img-placeholder{width:72px;height:72px;background:#fff;border:1px dashed #c7e1f0;border-radius:6px;color:#627079}
+
+</style></head><body>
+<div class="top"><div>学工队伍建设　/　辅导员详情</div><a href="index.html">返回导航</a></div>
+<div class="page">
+  <h2 style="margin:0 0 4px">李四 <span style="font-size:14px;color:#64748b;font-weight:400">文学与新闻传播学院　辅导员</span></h2>
+  <h3>培训研修学分</h3>
+  <table>
+    <thead><tr><th>学年</th><th>政治素养</th><th>业务精进</th><th>必修小计</th><th>选修</th><th>总分</th><th>达标状态</th></tr></thead>
+    <tbody><tr><td>2025-2026学年</td><td>8</td><td>6</td><td>14</td><td>2</td><td>16</td><td style="color:#dc2626">差 8 分</td></tr></tbody>
+  </table>
+  <h3>本学年参加的培训</h3>
+  <table>
+    <thead><tr><th>培训日期</th><th>培训名称</th><th>学分性质</th><th>学分</th></tr></thead>
+    <tbody>
+      <tr><td>2026-03-12</td><td>新入职辅导员上岗培训</td><td>必修</td><td>4</td></tr>
+      <tr><td>2026-04-02</td><td>红色实践研学</td><td>必修</td><td>4</td></tr>
+      <tr><td>2026-05-20</td><td>队伍建设研究</td><td>选修</td><td>2</td></tr>
+    </tbody>
+  </table>
+  <p class="note">这里的分数和「培训学分管理」是同一套数。</p>
+</div></body></html>
