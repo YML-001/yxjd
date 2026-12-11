@@ -213,6 +213,10 @@ a.op-link:hover,button.op-link:hover{color:#2378ad !important}
 .ni-sub-a{display:block;margin:2px 0;padding:8px 12px 8px 46px;border-radius:4px;color:rgba(255,255,255,.95);font-size:13px}
 .ni-sub-a:hover{background:rgba(255,255,255,.12);color:#fff}
 .ni-sub-a.on{background:rgba(255,255,255,.22);color:#fff;font-weight:600}
+
+th.col-op,td.acts{width:1%;white-space:nowrap !important;text-align:left;vertical-align:middle}
+td.acts,td.acts .acts{display:flex;align-items:center;justify-content:flex-start;gap:12px;width:max-content;margin-left:0}
+
 </style>
 </head>
 <body>
@@ -233,7 +237,7 @@ a.op-link:hover,button.op-link:hover{color:#2378ad !important}
 
       <div class="sh"><div><h2>学分申报</h2><div class="sh-sub">审核通过后才计入当前学年。</div></div></div>
       <table>
-        <thead><tr><th>转换类型</th><th>事项名称</th><th>申请学分</th><th>发生日期</th><th>状态</th><th>操作</th></tr></thead>
+        <thead><tr><th>转换类型</th><th>事项名称</th><th>申请学分</th><th>发生日期</th><th>状态</th><th class="col-op">操作</th></tr></thead>
         <tbody><tr data-college="信息科学与工程学院" data-person="张三"><td>学术科研成果</td><td>队伍建设研究</td><td>8</td><td>2026-06-01</td><td><span class="badge b-or">待审核</span></td><td class="acts"><a href="college-credit-apply-review.html" class="op-link" title="查看">查看</a></td></tr><tr data-college="信息科学与工程学院" data-person="张三"><td>校外高阶培训</td><td>省部级研修班</td><td>4</td><td>2026-05-12</td><td><span class="badge b-gn">已通过</span></td><td class="acts"><a href="college-credit-apply-review.html" class="op-link" title="查看">查看</a></td></tr><tr data-college="信息科学与工程学院" data-person="陈十三"><td>校内培训实践</td><td>心理案例督导</td><td>0.5</td><td>2026-06-03</td><td><span class="badge b-or">待审核</span></td><td class="acts"><a href="college-credit-apply-review.html" class="op-link" title="查看">查看</a></td></tr></tbody>
       </table>
 

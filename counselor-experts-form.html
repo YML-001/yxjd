@@ -250,10 +250,12 @@ a.op-link:hover,button.op-link:hover{color:#2378ad !important}
             </div>
             <div class="fd">
               <label>课程类型<span class="req">*</span></label>
-              <select name="courseType">
+              <select name="courseType" id="course-type">
                 <option>心理</option>
                 <option>舆情</option>
+                <option>其他</option>
               </select>
+              <input type="text" name="courseTypeOther" id="course-type-other" placeholder="请输入课程类型" style="display:none;margin-top:8px">
             </div>
             <div class="fd">
               <label>姓名<span class="req">*</span></label>
@@ -293,5 +295,15 @@ a.op-link:hover,button.op-link:hover{color:#2378ad !important}
     </div>
   </div>
 </div>
+<script>
+(function () {
+  var sel = document.getElementById("course-type");
+  var other = document.getElementById("course-type-other");
+  if (!sel || !other) return;
+  function sync() { other.style.display = sel.value === "其他" ? "" : "none"; }
+  sel.addEventListener("change", sync);
+  sync();
+})();
+</script>
 </body>
 </html>

@@ -100,6 +100,11 @@ td{padding:8px 10px;border-bottom:1px solid #f0f3f6;font-size:13px;vertical-alig
 .ni-sub-a{display:block;margin:2px 0;padding:8px 12px 8px 46px;border-radius:4px;color:rgba(255,255,255,.95);font-size:13px}
 .ni-sub-a:hover{background:rgba(255,255,255,.12);color:#fff}
 .ni-sub-a.on{background:rgba(255,255,255,.22);color:#fff;font-weight:600}
+
+th.col-op,td.acts{width:1%;white-space:nowrap !important;text-align:left;vertical-align:middle}
+td.acts,td.acts .acts{display:flex;align-items:center;justify-content:flex-start;gap:12px;width:max-content;margin-left:0}
+
+th.col-op,td:has(.op){width:1%;white-space:nowrap;text-align:left}
 </style>
 </head>
 <body>
@@ -210,7 +215,7 @@ td{padding:8px 10px;border-bottom:1px solid #f0f3f6;font-size:13px;vertical-alig
             <th>学分</th>
             <th>培训级别</th>
             <th>学分性质</th>
-            <th>操作</th>
+            <th class="col-op">操作</th>
           </tr>
             </thead>
             <tbody id="train-body"></tbody>
@@ -226,7 +231,7 @@ td{padding:8px 10px;border-bottom:1px solid #f0f3f6;font-size:13px;vertical-alig
       <p class="map-note" style="margin-top:0;margin-bottom:8px">这里是学分记录里不属于培训活动的条目（后台录入、个人申报、批量导入）。上方总分仍以学分列表为准，不把未逐条展开的分数补进来，也不把申报并进总分。</p>
       <table>
         <thead>
-          <tr><th>序号</th><th>培训日期</th><th>培训名称</th><th>学分性质</th><th>学分</th><th>操作</th></tr>
+          <tr><th>序号</th><th>培训日期</th><th>培训名称</th><th>学分性质</th><th>学分</th><th class="col-op">操作</th></tr>
         </thead>
         <tbody id="rec-body"></tbody>
       </table>

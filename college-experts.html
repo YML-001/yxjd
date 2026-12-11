@@ -236,6 +236,10 @@ a.op-link:hover,button.op-link:hover{color:#2378ad !important}
 .ni-sub-a{display:block;margin:2px 0;padding:8px 12px 8px 46px;border-radius:4px;color:rgba(255,255,255,.95);font-size:13px}
 .ni-sub-a:hover{background:rgba(255,255,255,.12);color:#fff}
 .ni-sub-a.on{background:rgba(255,255,255,.22);color:#fff;font-weight:600}
+
+th.col-op,td.acts{width:1%;white-space:nowrap !important;text-align:left;vertical-align:middle}
+td.acts,td.acts .acts{display:flex;align-items:center;justify-content:flex-start;gap:12px;width:max-content;margin-left:0}
+
 </style>
 </head>
 <body>
@@ -271,7 +275,7 @@ a.op-link:hover,button.op-link:hover{color:#2378ad !important}
         <div class="q-item"><label>姓名</label><input type="text" name="q" placeholder="请输入"></div>
         <div class="q-item"><label>单位</label><select name="unit"><option>全部单位</option><option>中南大学</option><option>湖南大学</option><option>湖南师范大学</option><option>长沙理工大学</option><option>教育部</option><option>湖南省教育厅</option></select></div>
         <div class="q-item"><label>课程题目</label><input type="text" name="topic" placeholder="请输入"></div>
-        <div class="q-item"><label>课程类型</label><select name="courseType"><option>全部类型</option><option>心理</option><option>舆情</option></select></div>
+        <div class="q-item"><label>课程类型</label><select name="courseType"><option>全部类型</option><option>心理</option><option>舆情</option><option>其他</option></select></div>
         <div class="q-side"><div class="q-actions"><button type="button" class="btn btn-p">立即搜索</button><button type="button" class="btn btn-o">重置</button><button type="button" class="q-expand">展开</button></div></div>
       </div>
       <table>
@@ -284,7 +288,7 @@ a.op-link:hover,button.op-link:hover{color:#2378ad !important}
             <th>课程题目</th>
             <th>课程类型</th>
             <th>联系方式</th>
-            <th>操作</th>
+            <th class="col-op">操作</th>
           </tr>
         </thead>
         <tbody>
