@@ -221,11 +221,23 @@ a.op-link:hover,button.op-link:hover{color:#2378ad !important}
 .ni-sub-a{display:block;margin:2px 0;padding:8px 12px 8px 46px;border-radius:4px;color:rgba(255,255,255,.95);font-size:13px}
 .ni-sub-a:hover{background:rgba(255,255,255,.12);color:#fff}
 .ni-sub-a.on{background:rgba(255,255,255,.22);color:#fff;font-weight:600}
+
+.teacher-pick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:32px;padding:4px 8px;border:1px solid #d9d9d9;border-radius:3px;background:#fff}
+.teacher-pick:focus-within{border-color:#2a8dc7;box-shadow:0 0 0 2px rgba(42,141,199,.15)}
+.teacher-pick input{border:none !important;box-shadow:none !important;outline:none;flex:1;min-width:180px;height:28px;padding:0 4px;font-size:13px}
+.teacher-tag{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:3px;background:#eaf4f9;color:#1e323f;font-size:12px}
+.teacher-tag em{font-style:normal;color:#2a8dc7;font-size:11px}
+.teacher-tag button{border:none;background:transparent;color:#7f93a3;cursor:pointer;font-size:14px;line-height:1;padding:0}
+.hist-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;padding:12px;border:1px solid #d6eaf9;border-radius:6px;background:#f8fbff}
+.hist-form .full{grid-column:1/-1}
+.hist-form label{display:block;font-size:12px;font-weight:500;color:#334155;margin-bottom:4px}
+.hist-form input{width:100%;height:32px;padding:0 10px;border:1px solid #d9d9d9;border-radius:3px;font-size:13px;font-family:inherit}
+
 </style>
 </head>
 <body>
 <header class="csu-top"><div class="csu-brand"><div class="csu-logo">学</div><div><div class="csu-name">中南大学智慧学工</div><div class="csu-motto">知行合一 · 经世致用</div></div></div></header>
-<nav class="csu-nav"><a href="index.html">首页</a><a href="#">迎新管理</a><a href="#">我的待办</a><a href="#">个人信息</a><a href="#">数据统计</a><a href="#">学生事务管理</a><a class="on" href="#">学工队伍建设</a></nav>
+<nav class="csu-nav"><a href="index.html">首页</a><a class="on" href="#">学工队伍建设</a></nav>
 <div class="csu-frame">
   <aside class="sidebar">
     <div class="s-brand"><div class="s-logo">学</div><span style="font-weight:600;font-size:14px">智慧学工</span></div>
@@ -263,10 +275,16 @@ a.op-link:hover,button.op-link:hover{color:#2378ad !important}
                 <option>校内</option>
               </select>
             </div>
-            <div class="fd">
-              <label>组织单位<span class="req">*</span></label>
-              <input type="text" name="org" placeholder="请输入组织单位">
+            <div class="fd full" id="teacher-field">
+              <label>上课老师</label>
+              <div class="teacher-pick">
+                <div class="teacher-tags" id="teacher-tags"></div>
+                <input type="text" id="teacher-input" placeholder="输入姓名，可选择师资库老师，也可直接添加">
+              </div>
+              <div class="teacher-suggest person-suggest" id="teacher-suggest" style="display:none"></div>
+              <div class="ht">可多选。点选师资库老师即关联该老师；库中没有的姓名按回车直接录入。</div>
             </div>
+
           </div>
           <div style="margin-bottom:20px" id="people-box">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px">
@@ -640,8 +658,103 @@ a.op-link:hover,button.op-link:hover{color:#2378ad !important}
       panel.style.display = 'none';
     }
   });
+
 })();
 </script>
 </div>
+
+<script>
+(function () {
+  var input = document.getElementById("teacher-input");
+  if (!input) return;
+  var roster = [
+    {name:"张明辉", org:"中南大学", type:"心理"},
+    {name:"李秀芳", org:"湖南大学", type:"心理"},
+    {name:"王建国", org:"湖南师范大学", type:"舆情"},
+    {name:"陈晓燕", org:"中南大学", type:"心理"},
+    {name:"刘强", org:"教育部学生资助中心", type:"舆情"},
+    {name:"赵丽华", org:"湖南省教育厅", type:"心理"},
+    {name:"孙伟", org:"中南大学", type:"舆情"},
+    {name:"周敏", org:"长沙理工大学", type:"心理"}
+  ];
+  var tags = document.getElementById("teacher-tags");
+  var suggest = document.getElementById("teacher-suggest");
+  var chosen = [];
+  function render() {
+    tags.innerHTML = "";
+    chosen.forEach(function (item, index) {
+      var span = document.createElement("span");
+      span.className = "teacher-tag";
+      span.setAttribute("data-name", item.name);
+      span.appendChild(document.createTextNode(item.name));
+      if (item.linked) {
+        var mark = document.createElement("em");
+        mark.textContent = "已关联";
+        span.appendChild(mark);
+      }
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = "×";
+      btn.addEventListener("click", function () {
+        chosen.splice(index, 1);
+        render();
+      });
+      span.appendChild(btn);
+      tags.appendChild(span);
+    });
+  }
+  function add(item) {
+    if (chosen.some(function (one) { return one.name === item.name; })) return;
+    chosen.push(item);
+    input.value = "";
+    suggest.style.display = "none";
+    render();
+  }
+  input.addEventListener("input", function () {
+    var query = input.value.trim();
+    suggest.innerHTML = "";
+    if (!query) { suggest.style.display = "none"; return; }
+    var hits = roster.filter(function (person) { return person.name.indexOf(query) !== -1; });
+    hits.forEach(function (person) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.textContent = person.name + " · " + person.org + " · " + person.type;
+      button.addEventListener("click", function () { add({name: person.name, linked: true}); });
+      suggest.appendChild(button);
+    });
+    suggest.style.display = hits.length ? "block" : "none";
+  });
+  input.addEventListener("keydown", function (event) {
+    if (event.key !== "Enter") return;
+    event.preventDefault();
+    var query = input.value.trim();
+    if (!query) return;
+    var exact = roster.filter(function (person) { return person.name === query; });
+    if (exact.length === 1) { add({name: exact[0].name, linked: true}); return; }
+    var hits = roster.filter(function (person) { return person.name.indexOf(query) !== -1; });
+    if (hits.length === 1) add({name: hits[0].name, linked: true});
+    else add({name: query, linked: false});
+  });
+  var save = document.querySelector(".fc-f .btn-p");
+  if (save) save.addEventListener("click", function () {
+    var titleInput = document.querySelector('[name="title"]');
+    var title = titleInput ? titleInput.value.trim() : "";
+    if (!title || !chosen.length) return;
+    var startInput = document.querySelector('[name="start"]');
+    var endInput = document.querySelector('[name="end"]');
+    var key = "csu-extra-trainings";
+    var list = [];
+    try { list = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) {}
+    list.push({
+      name: title,
+      teachers: chosen.map(function (person) { return person.name; }),
+      start: startInput ? startInput.value : "",
+      end: endInput ? endInput.value : ""
+    });
+    localStorage.setItem(key, JSON.stringify(list));
+  });
+})();
+</script>
+
 </body>
 </html>

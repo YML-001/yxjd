@@ -176,11 +176,30 @@ a.op-link:hover,button.op-link:hover{color:#2378ad !important}
 .ni-sub-a{display:block;margin:2px 0;padding:8px 12px 8px 46px;border-radius:4px;color:rgba(255,255,255,.95);font-size:13px}
 .ni-sub-a:hover{background:rgba(255,255,255,.12);color:#fff}
 .ni-sub-a.on{background:rgba(255,255,255,.22);color:#fff;font-weight:600}
+
+.teacher-pick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:32px;padding:4px 8px;border:1px solid #d9d9d9;border-radius:3px;background:#fff}
+.teacher-pick:focus-within{border-color:#2a8dc7;box-shadow:0 0 0 2px rgba(42,141,199,.15)}
+.teacher-pick input{border:none !important;box-shadow:none !important;outline:none;flex:1;min-width:180px;height:28px;padding:0 4px;font-size:13px}
+.teacher-tag{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:3px;background:#eaf4f9;color:#1e323f;font-size:12px}
+.teacher-tag em{font-style:normal;color:#2a8dc7;font-size:11px}
+.teacher-tag button{border:none;background:transparent;color:#7f93a3;cursor:pointer;font-size:14px;line-height:1;padding:0}
+#hist-add[hidden],#hist-form[hidden],.dl-grid[hidden],.dc-av[hidden],.dc-f .btn-p[hidden]{display:none !important}
+.lesson-wrap{overflow-x:auto;border:1px solid #d6eaf9;border-radius:4px;background:#fff}
+.lesson-wrap table{width:100%;min-width:760px;border:none !important;border-collapse:collapse;border-radius:0;background:#fff}
+.lesson-wrap th{white-space:nowrap !important;text-align:left;padding:10px 12px;background:#d6eaf9 !important;color:#2a8dc7 !important;font-size:13px;font-weight:600;border-bottom:1px solid #c5dff0;letter-spacing:0}
+.lesson-wrap td{padding:10px 12px;font-size:13px;line-height:22px;color:rgba(0,0,0,.85);border-bottom:1px solid #eef6fb;vertical-align:middle;white-space:nowrap}
+.lesson-wrap tbody tr:last-child td{border-bottom:none}
+.lesson-wrap tbody tr:hover td{background:#f3f9fd}
+.hist-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;padding:12px;border:1px solid #d6eaf9;border-radius:6px;background:#f8fbff}
+.hist-form .full{grid-column:1/-1}
+.hist-form label{display:block;font-size:12px;font-weight:500;color:#334155;margin-bottom:4px}
+.hist-form input{width:100%;height:32px;padding:0 10px;border:1px solid #d9d9d9;border-radius:3px;font-size:13px;font-family:inherit}
+
 </style>
 </head>
 <body>
 <header class="csu-top"><div class="csu-brand"><div class="csu-logo">学</div><div><div class="csu-name">中南大学智慧学工</div><div class="csu-motto">知行合一 · 经世致用</div></div></div></header>
-<nav class="csu-nav"><a href="index.html">首页</a><a href="#">迎新管理</a><a href="#">我的待办</a><a href="#">个人信息</a><a href="#">数据统计</a><a href="#">学生事务管理</a><a class="on" href="#">学工队伍建设</a></nav>
+<nav class="csu-nav"><a href="index.html">首页</a><a class="on" href="#">学工队伍建设</a></nav>
 <div class="csu-frame">
   <aside class="sidebar">
     <div class="s-brand"><div class="s-logo">学</div><span style="font-weight:600;font-size:14px">智慧学工</span></div>
@@ -213,39 +232,43 @@ a.op-link:hover,button.op-link:hover{color:#2378ad !important}
         <div class="dc-h">
           <div class="dc-av" style="background:#dbeafe;color:#2563eb"><i class="fa-solid fa-user-tie"></i></div>
           <div>
-            <div style="font-size:18px;font-weight:700">张明辉</div>
-            <div style="color:#64748b;font-size:13px;margin-top:4px">中南大学</div>
+            <div style="font-size:18px;font-weight:700" id="expert-title">张明辉</div>
+            <div style="color:#64748b;font-size:13px;margin-top:4px" id="expert-org-line">中南大学</div>
           </div>
         <a class="modal-x" href="experts.html" title="关闭">×</a></div>
         <div class="dc-b">
           <div class="dl-grid">
-            <div>
-              <div class="dl-label">姓名</div>
-              <div class="dl-val">张明辉</div>
+            <div><div class="dl-label">姓名</div><div class="dl-val" id="expert-name">张明辉</div></div>
+            <div><div class="dl-label">性别</div><div class="dl-val" id="expert-gender">男</div></div>
+            <div><div class="dl-label">单位</div><div class="dl-val" id="expert-org">中南大学</div></div>
+            <div><div class="dl-label">联系方式</div><div class="dl-val" id="expert-phone">13800001001</div></div>
+            <div><div class="dl-label">课程题目</div><div class="dl-val" id="expert-topic">大学生心理健康教育</div></div>
+            <div><div class="dl-label">课程类型</div><div class="dl-val" id="expert-type">心理</div></div>
+            <div><div class="dl-label">邮箱</div><div class="dl-val" id="expert-email">zmh@csu.edu.cn</div></div>
+            <div class="dl-full"><div class="dl-label">专家简介</div><div class="dl-val" id="expert-bio" style="font-weight:400;line-height:1.65"></div></div>
+          </div>
+          <div style="margin-top:20px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px">
+              <h3 style="font-size:14px;font-weight:600;color:#0f172a">上课记录</h3>
+              <button type="button" class="btn btn-p btn-s" id="hist-add" hidden>增加上课记录</button>
             </div>
-            <div>
-              <div class="dl-label">性别</div>
-              <div class="dl-val">男</div>
+            <div class="hist-form" id="hist-form" hidden>
+              <div><label>授课地点</label><input id="hist-place" type="text" placeholder="请输入授课地点"></div>
+              <div><label>授课题目</label><input id="hist-title" type="text" placeholder="请输入授课题目"></div>
+              <div class="full"><label>培训主题</label><input id="hist-theme" type="text" placeholder="请输入培训主题"></div>
+              <div><label>时间</label><input id="hist-time" type="date"></div>
+              <div class="full"><p class="person-error" id="hist-error" style="display:none;margin:0"></p><button type="button" class="btn btn-p btn-s" id="hist-save">保存</button></div>
             </div>
-            <div>
-              <div class="dl-label">单位</div>
-              <div class="dl-val">中南大学</div>
+            <div class="lesson-wrap">
+              <table>
+                <thead><tr><th>时间</th><th>授课地点</th><th>授课题目</th><th>培训主题</th><th>来源</th></tr></thead>
+                <tbody id="hist-body"></tbody>
+              </table>
             </div>
-            <div>
-              <div class="dl-label">联系方式</div>
-              <div class="dl-val">13800001001</div>
-            </div>
-            <div class="dl-full">
-              <div class="dl-label">课程主题</div>
-              <div class="dl-val">大学生心理健康教育</div>
-            </div>
-            <div class="dl-full">
-              <div class="dl-label">专家简介</div>
-              <div class="dl-val" style="font-weight:400;line-height:1.65">张明辉教授，中南大学心理学系博士生导师。长期从事大学生心理健康教育研究工作，主持国家社科基金项目2项、省部级项目5项。在《心理学报》《心理科学》等权威期刊发表学术论文40余篇，出版专著3部。曾获全国高校思想政治工作优秀论文一等奖、湖南省教学成果二等奖等荣誉。近年来致力于辅导员心理健康教育能力培训，受邀在全国50余所高校开展专题讲座，培训覆盖辅导员及心理咨询师3000余人次。</div>
-            </div>
+            <p class="mini" id="hist-empty" style="display:none;margin-top:8px">还没有上课记录。</p>
           </div>
         </div>
-        <div class="dc-f">
+                <div class="dc-f">
           <a href="experts.html" class="btn btn-o">返回列表</a>
           <a href="experts-form.html" class="btn btn-p">编辑</a>
         </div>
@@ -253,5 +276,83 @@ a.op-link:hover,button.op-link:hover{color:#2378ad !important}
     </div>
   </div>
 </div>
+
+
+
+<script src="experts-records.js"></script>
+<script>
+(function () {
+  var canAdd = true;
+  var params = new URLSearchParams(location.search);
+  var data = CSUExperts.lessonsFor(params.get("name") || "张明辉");
+  var expert = data.expert;
+  var adding = params.get("add") === "1";
+  if (adding) {
+    document.querySelector(".dl-grid").hidden = true;
+    var avatar = document.querySelector(".dc-av");
+    if (avatar) avatar.hidden = true;
+    document.getElementById("expert-title").textContent = "增加上课记录";
+    document.getElementById("expert-org-line").textContent = expert.name;
+    var crumb = document.querySelector(".bc span");
+    if (crumb) crumb.textContent = "增加上课记录";
+    var edit = document.querySelector(".dc-f .btn-p");
+    if (edit) edit.hidden = true;
+    var lessonBox = document.getElementById("hist-add").parentElement.parentElement;
+    if (lessonBox) lessonBox.style.marginTop = "0";
+  } else {
+    document.getElementById("expert-title").textContent = expert.name;
+    document.getElementById("expert-org-line").textContent = expert.org;
+  }
+  ["name","gender","org","phone","topic","type","email"].forEach(function (key) {
+    document.getElementById("expert-" + key).textContent = expert[key] || "—";
+  });
+  document.getElementById("expert-bio").textContent = expert.bio || "—";
+  var body = document.getElementById("hist-body");
+  var empty = document.getElementById("hist-empty");
+  function paint() {
+    var rows = CSUExperts.lessonsFor(expert.name).rows;
+    body.innerHTML = "";
+    empty.style.display = rows.length ? "none" : "block";
+    rows.forEach(function (row) {
+      var tr = document.createElement("tr");
+      [row.time, row.place, row.title, row.theme, row.source].forEach(function (value) {
+        var cell = document.createElement("td");
+        cell.textContent = value;
+        tr.appendChild(cell);
+      });
+      body.appendChild(tr);
+    });
+  }
+  paint();
+  var addBtn = document.getElementById("hist-add");
+  var form = document.getElementById("hist-form");
+  if (!canAdd) return;
+  if (adding) {
+    addBtn.hidden = true;
+    form.hidden = false;
+  } else {
+    addBtn.hidden = false;
+    addBtn.addEventListener("click", function () { form.hidden = !form.hidden; });
+  }
+  document.getElementById("hist-save").addEventListener("click", function () {
+    var place = document.getElementById("hist-place").value.trim();
+    var title = document.getElementById("hist-title").value.trim();
+    var theme = document.getElementById("hist-theme").value.trim();
+    var time = document.getElementById("hist-time").value;
+    var error = document.getElementById("hist-error");
+    if (!place || !title || !theme || !time) {
+      error.style.display = "block";
+      error.textContent = "请填写授课地点、授课题目、培训主题和时间。";
+      return;
+    }
+    error.style.display = "none";
+    CSUExperts.addLesson(expert.name, {time: time, place: place, title: title, theme: theme});
+    form.hidden = true;
+    ["hist-place","hist-title","hist-theme","hist-time"].forEach(function (id) { document.getElementById(id).value = ""; });
+    paint();
+  });
+})();
+</script>
+
 </body>
 </html>

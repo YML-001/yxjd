@@ -239,7 +239,7 @@ a.op-link:hover,button.op-link:hover{color:#2378ad !important}
 </head>
 <body>
 <header class="csu-top"><div class="csu-brand"><div class="csu-logo">学</div><div><div class="csu-name">中南大学智慧学工</div><div class="csu-motto">知行合一 · 经世致用</div></div></div></header>
-<nav class="csu-nav"><a href="index.html">首页</a><a href="#">迎新管理</a><a href="#">我的待办</a><a href="#">个人信息</a><a href="#">数据统计</a><a href="#">学生事务管理</a><a class="on" href="#">学工队伍建设</a></nav>
+<nav class="csu-nav"><a href="index.html">首页</a><a class="on" href="#">学工队伍建设</a></nav>
 <div class="csu-frame">
   <aside class="sidebar">
     <div class="s-brand"><div class="s-logo">学</div><span style="font-weight:600;font-size:14px">智慧学工</span></div>
@@ -270,7 +270,8 @@ a.op-link:hover,button.op-link:hover{color:#2378ad !important}
       <div class="fb">
         <div class="q-item"><label>姓名</label><input type="text" name="q" placeholder="请输入"></div>
         <div class="q-item"><label>单位</label><select name="unit"><option>全部单位</option><option>中南大学</option><option>湖南大学</option><option>湖南师范大学</option><option>长沙理工大学</option><option>教育部</option><option>湖南省教育厅</option></select></div>
-        <div class="q-item"><label>课程主题</label><input type="text" name="topic" placeholder="请输入"></div>
+        <div class="q-item"><label>课程题目</label><input type="text" name="topic" placeholder="请输入"></div>
+        <div class="q-item"><label>课程类型</label><select name="courseType"><option>全部类型</option><option>心理</option><option>舆情</option></select></div>
         <div class="q-side"><div class="q-actions"><button type="button" class="btn btn-p">立即搜索</button><button type="button" class="btn btn-o">重置</button><button type="button" class="q-expand">展开</button></div></div>
       </div>
       <table>
@@ -280,7 +281,8 @@ a.op-link:hover,button.op-link:hover{color:#2378ad !important}
             <th>姓名</th>
             <th>性别</th>
             <th>单位</th>
-            <th>课程主题</th>
+            <th>课程题目</th>
+            <th>课程类型</th>
             <th>联系方式</th>
             <th>操作</th>
           </tr>
@@ -292,9 +294,10 @@ a.op-link:hover,button.op-link:hover{color:#2378ad !important}
             <td>男</td>
             <td>中南大学</td>
             <td>大学生心理健康教育</td>
+            <td>心理</td>
             <td>13800001001</td>
             <td class="acts">
-              <a href="experts-detail.html" class="op-link" title="详情">详情</a><a href="experts-form.html" class="op-link" title="编辑">编辑</a>
+              <a href="experts-detail.html?name=%E5%BC%A0%E6%98%8E%E8%BE%89" class="op-link" title="详情">详情</a><a href="experts-detail.html?name=%E5%BC%A0%E6%98%8E%E8%BE%89&add=1" class="op-link">增加上课记录</a><a href="experts-form.html" class="op-link" title="编辑">编辑</a>
               <button type="button" class="op-link del" title="删除">删除</button>
             </td>
           </tr>
@@ -304,9 +307,10 @@ a.op-link:hover,button.op-link:hover{color:#2378ad !important}
             <td>女</td>
             <td>湖南大学</td>
             <td>辅导员职业能力提升</td>
+            <td>心理</td>
             <td>13800001002</td>
             <td class="acts">
-              <a href="experts-detail.html" class="op-link" title="详情">详情</a><a href="experts-form.html" class="op-link" title="编辑">编辑</a>
+              <a href="experts-detail.html?name=%E6%9D%8E%E7%A7%80%E8%8A%B3" class="op-link" title="详情">详情</a><a href="experts-detail.html?name=%E6%9D%8E%E7%A7%80%E8%8A%B3&add=1" class="op-link">增加上课记录</a><a href="experts-form.html" class="op-link" title="编辑">编辑</a>
               <button type="button" class="op-link del" title="删除">删除</button>
             </td>
           </tr>
@@ -316,9 +320,10 @@ a.op-link:hover,button.op-link:hover{color:#2378ad !important}
             <td>男</td>
             <td>湖南师范大学</td>
             <td>学生思想政治教育</td>
+            <td>舆情</td>
             <td>13800001003</td>
             <td class="acts">
-              <a href="experts-detail.html" class="op-link" title="详情">详情</a><a href="experts-form.html" class="op-link" title="编辑">编辑</a>
+              <a href="experts-detail.html?name=%E7%8E%8B%E5%BB%BA%E5%9B%BD" class="op-link" title="详情">详情</a><a href="experts-detail.html?name=%E7%8E%8B%E5%BB%BA%E5%9B%BD&add=1" class="op-link">增加上课记录</a><a href="experts-form.html" class="op-link" title="编辑">编辑</a>
               <button type="button" class="op-link del" title="删除">删除</button>
             </td>
           </tr>
@@ -328,9 +333,10 @@ a.op-link:hover,button.op-link:hover{color:#2378ad !important}
             <td>女</td>
             <td>中南大学</td>
             <td>危机干预与管理</td>
+            <td>心理</td>
             <td>13800001004</td>
             <td class="acts">
-              <a href="experts-detail.html" class="op-link" title="详情">详情</a><a href="experts-form.html" class="op-link" title="编辑">编辑</a>
+              <a href="experts-detail.html?name=%E9%99%88%E6%99%93%E7%87%95" class="op-link" title="详情">详情</a><a href="experts-detail.html?name=%E9%99%88%E6%99%93%E7%87%95&add=1" class="op-link">增加上课记录</a><a href="experts-form.html" class="op-link" title="编辑">编辑</a>
               <button type="button" class="op-link del" title="删除">删除</button>
             </td>
           </tr>
@@ -340,9 +346,10 @@ a.op-link:hover,button.op-link:hover{color:#2378ad !important}
             <td>男</td>
             <td>教育部学生资助中心</td>
             <td>学生资助政策解读</td>
+            <td>舆情</td>
             <td>13800001005</td>
             <td class="acts">
-              <a href="experts-detail.html" class="op-link" title="详情">详情</a><a href="experts-form.html" class="op-link" title="编辑">编辑</a>
+              <a href="experts-detail.html?name=%E5%88%98%E5%BC%BA" class="op-link" title="详情">详情</a><a href="experts-detail.html?name=%E5%88%98%E5%BC%BA&add=1" class="op-link">增加上课记录</a><a href="experts-form.html" class="op-link" title="编辑">编辑</a>
               <button type="button" class="op-link del" title="删除">删除</button>
             </td>
           </tr>
@@ -352,9 +359,10 @@ a.op-link:hover,button.op-link:hover{color:#2378ad !important}
             <td>女</td>
             <td>湖南省教育厅</td>
             <td>就业指导与职业规划</td>
+            <td>心理</td>
             <td>13800001006</td>
             <td class="acts">
-              <a href="experts-detail.html" class="op-link" title="详情">详情</a><a href="experts-form.html" class="op-link" title="编辑">编辑</a>
+              <a href="experts-detail.html?name=%E8%B5%B5%E4%B8%BD%E5%8D%8E" class="op-link" title="详情">详情</a><a href="experts-detail.html?name=%E8%B5%B5%E4%B8%BD%E5%8D%8E&add=1" class="op-link">增加上课记录</a><a href="experts-form.html" class="op-link" title="编辑">编辑</a>
               <button type="button" class="op-link del" title="删除">删除</button>
             </td>
           </tr>
@@ -364,9 +372,10 @@ a.op-link:hover,button.op-link:hover{color:#2378ad !important}
             <td>男</td>
             <td>中南大学</td>
             <td>网络思政教育</td>
+            <td>舆情</td>
             <td>13800001007</td>
             <td class="acts">
-              <a href="experts-detail.html" class="op-link" title="详情">详情</a><a href="experts-form.html" class="op-link" title="编辑">编辑</a>
+              <a href="experts-detail.html?name=%E5%AD%99%E4%BC%9F" class="op-link" title="详情">详情</a><a href="experts-detail.html?name=%E5%AD%99%E4%BC%9F&add=1" class="op-link">增加上课记录</a><a href="experts-form.html" class="op-link" title="编辑">编辑</a>
               <button type="button" class="op-link del" title="删除">删除</button>
             </td>
           </tr>
@@ -376,9 +385,10 @@ a.op-link:hover,button.op-link:hover{color:#2378ad !important}
             <td>女</td>
             <td>长沙理工大学</td>
             <td>班级管理艺术</td>
+            <td>心理</td>
             <td>13800001008</td>
             <td class="acts">
-              <a href="experts-detail.html" class="op-link" title="详情">详情</a><a href="experts-form.html" class="op-link" title="编辑">编辑</a>
+              <a href="experts-detail.html?name=%E5%91%A8%E6%95%8F" class="op-link" title="详情">详情</a><a href="experts-detail.html?name=%E5%91%A8%E6%95%8F&add=1" class="op-link">增加上课记录</a><a href="experts-form.html" class="op-link" title="编辑">编辑</a>
               <button type="button" class="op-link del" title="删除">删除</button>
             </td>
           </tr>

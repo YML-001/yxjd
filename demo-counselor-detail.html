@@ -121,26 +121,11 @@ td{padding:8px 10px;border-bottom:1px solid #f0f3f6;font-size:13px;vertical-alig
 </header>
 <nav class="csu-nav">
   <a href="demo-home.html">首页</a>
-  <a href="demo-home.html">我的待办</a>
-  <a href="demo-home.html">基础学科成长档案</a>
-  <a href="demo-home.html">个人信息</a>
-  <a href="demo-home.html">数据统计</a>
-  <a href="demo-home.html">学生事务管理</a>
   <a class="on" href="demo-counselor-detail.html">学工队伍建设</a>
-  <a href="demo-home.html">武装部工作</a>
-  <a href="demo-home.html">心理健康</a>
 </nav>
 <div class="frame">
   <aside class="sidebar">
-    <div class="s-title">辅导员队伍管理</div>
-    <a class="ni" href="#person-card"><i class="fa-solid fa-chart-pie"></i>数据概览</a>
-    <a class="ni" href="#person-card"><i class="fa-solid fa-users"></i>少数民族学生事务考核</a>
-    <a class="ni on" href="#person-card"><i class="fa-solid fa-user"></i>人员管理</a>
-    <a class="ni" href="#sec-grow"><i class="fa-solid fa-award"></i>评奖评优</a>
-    <a class="ni" href="#sec-grow"><i class="fa-solid fa-coins"></i>津贴发放管理</a>
-    <a class="ni" href="#sec-grow"><i class="fa-solid fa-flag"></i>辅导员“六个一”作风建设</a>
-    <a class="ni" href="#sec-grow"><i class="fa-solid fa-clipboard-check"></i>年度学生工作综合考核</a>
-    <div class="s-label">辅导员研修基地</div>
+    <div class="s-title">辅导员研修基地</div>
     <details class="ni-drop"><summary class="ni-sum"><i class="fa-solid fa-chalkboard-user"></i><span>培训记录</span><i class="fa-solid fa-angle-right ni-caret"></i></summary><div class="ni-sub"><a class="ni-sub-a" href="training.html">培训活动</a><a class="ni-sub-a" href="credit-records.html">学分记录</a><a class="ni-sub-a" href="credit-apply.html">学分申报</a></div></details>
     <a class="ni" href="credits.html"><i class="fa-solid fa-graduation-cap"></i>培训学分管理</a>
     <a class="ni" href="competition.html"><i class="fa-solid fa-trophy"></i>荣誉库</a>
@@ -150,8 +135,6 @@ td{padding:8px 10px;border-bottom:1px solid #f0f3f6;font-size:13px;vertical-alig
   <div class="main">
     <div class="crumb"><a href="demo-home.html">« 返回上一级</a></div>
     <div class="tabs">
-      <span class="tab">数据概览</span>
-      <span class="tab">辅导员</span>
       <span class="tab on">辅导员详情</span>
     </div>
     <section class="card" id="person-card">
@@ -211,23 +194,8 @@ td{padding:8px 10px;border-bottom:1px solid #f0f3f6;font-size:13px;vertical-alig
       <p class="map-note" id="map-note"></p>
     </section>
 
-    <section class="card" id="sec-grow">
-      <h2 class="sec-title">学业成长</h2>
-      <table>
-        <thead>
-          <tr><th>序号</th><th>学历类型</th><th>毕业院校</th><th>毕业学校类别</th><th>专业</th><th>毕业时间</th><th>学制</th><th>学位</th><th>学位授予时间</th><th>操作</th></tr>
-        </thead>
-        <tbody><tr><td class="empty" colspan="10">原型未收录学业成长记录</td></tr></tbody>
-      </table>
-      <div class="pager"><span>共 0 条</span></div>
-    </section>
-
     <section class="card" id="sec-study">
       <h2 class="sec-title">学习培训</h2>
-      <div class="subtabs">
-        <button type="button" class="subtab on" data-panel="panel-train">培训</button>
-        <button type="button" class="subtab" data-panel="panel-adv">研修深造</button>
-      </div>
       <div id="panel-train">
         <p class="map-note" style="margin-top:0;margin-bottom:8px">只列该辅导员在培训活动详情里的参训记录。培训活动列表中另外 7 条（张明辉、李秀芳、陈晓燕、周敏、王建国、赵丽华、黄志远）没有对应到这 12 人，不记入本表。选修申报、批量导入、后台录入不放在这里。</p>
         <div style="overflow-x:auto">
@@ -237,7 +205,7 @@ td{padding:8px 10px;border-bottom:1px solid #f0f3f6;font-size:13px;vertical-alig
             <th>序号</th>
             <th>培训名称</th>
             <th>开始日期</th>
-            <th>组织单位</th>
+            <th>上课老师</th>
             <th>结束日期</th>
             <th>学分</th>
             <th>培训级别</th>
@@ -250,13 +218,6 @@ td{padding:8px 10px;border-bottom:1px solid #f0f3f6;font-size:13px;vertical-alig
         </div>
         <p class="map-note" id="train-note"></p>
         <div class="pager"><span id="train-count">共 0 条</span><span>30条/页</span></div>
-      </div>
-      <div id="panel-adv" hidden>
-        <table>
-          <thead><tr><th>序号</th><th>名称</th><th>起始时间</th><th>结束时间</th><th>单位</th><th>操作</th></tr></thead>
-          <tbody><tr><td class="empty" colspan="6">原型未收录研修深造记录</td></tr></tbody>
-        </table>
-        <div class="pager"><span>共 0 条</span></div>
       </div>
     </section>
 
@@ -279,37 +240,19 @@ td{padding:8px 10px;border-bottom:1px solid #f0f3f6;font-size:13px;vertical-alig
       </table>
     </section>
 
-    <section class="card" id="sec-cert">
-      <h2 class="sec-title">职业资格</h2>
-      <table>
-        <thead><tr><th>序号</th><th>证书名称</th><th>授予单位</th><th>附件</th><th>获取时间</th><th>操作</th></tr></thead>
-        <tbody><tr><td class="empty" colspan="6">原型未收录职业资格</td></tr></tbody>
-      </table>
-      <div class="pager"><span>共 0 条</span></div>
-    </section>
     <div class="foot">© 2026 中南大学 版权所有　湘ICP备05005659号-1</div>
   </div>
   <aside class="rail">
-    <a href="#person-card"><i class="fa-regular fa-user"></i>个人信息</a>
     <a href="#sec-credit"><i class="fa-solid fa-graduation-cap"></i>培训研修学分</a>
-    <a href="#sec-grow"><i class="fa-solid fa-book-open"></i>学业成长</a>
-    <a href="#sec-study"><i class="fa-solid fa-briefcase"></i>职业发展</a>
     <a class="on" href="#sec-study"><i class="fa-solid fa-chalkboard"></i>学习培训 <span class="dot" id="study-dot">0</span></a>
-    <a href="#sec-cert"><i class="fa-solid fa-certificate"></i>职业资格</a>
-    <a href="#sec-credit"><i class="fa-solid fa-person-walking"></i>岗位锻炼</a>
-    <a href="#sec-credit"><i class="fa-solid fa-flask"></i>教学科研</a>
     <a href="#sec-records"><i class="fa-solid fa-list"></i>学分记录</a>
-    <a href="#sec-credit"><i class="fa-solid fa-clipboard-check"></i>考核评价</a>
-    <a href="#sec-grow"><i class="fa-solid fa-medal"></i>奖励表彰</a>
-    <a href="#person-card"><i class="fa-solid fa-users"></i>带班信息</a>
-    <a href="#sec-study"><i class="fa-regular fa-note-sticky"></i>学工日志</a>
   </aside>
 </div>
 <script>
 /* 分数来自 credits.html；逐条来自 credit-records.html、credit-apply.html、training-detail.html。不新编。 */
 var PEOPLE = [
   {id:"T20180012",name:"张三",college:"信息科学与工程学院",politics:8,skill:8,elective:8,total:24,status:"已达标",kind:"ok",assess:"正常考核",exempt:null,
-    trainings:[{name:"新入职辅导员上岗培训",start:"2026-03-12",org:"学生工作部",end:"2026-03-14",unit:"—",credit:4,level:"校内",hours:"—",nature:"必修",detail:"业务精进 · 青苗阶段（工作年限1年以下）",href:"training-detail.html"}],
+    trainings:[{name:"新入职辅导员上岗培训",start:"2026-03-12",teacher:"张明辉",end:"2026-03-14",unit:"—",credit:4,level:"校内",hours:"—",nature:"必修",detail:"业务精进 · 青苗阶段（工作年限1年以下）",href:"training-detail.html"}],
     trainNote:"这条来自培训活动详情，参训人员是张三、陈十三。张三的学分记录里有对应的 4 分。",
     records:[
       {date:"2026-04-02",name:"红色实践研学",nature:"必修",cat:"政治素养 · 红色实践研学",credit:4,source:"后台录入",href:"credit-record-detail.html#2"},
@@ -334,7 +277,7 @@ var PEOPLE = [
   {id:"T20190088",name:"冯十二",college:"马克思主义学院",politics:6,skill:4,elective:2,total:12,status:"未达标 政治素养差2分、业务精进差4分、选修差6分",kind:"gap",assess:"正常考核",exempt:null,trainings:[],trainNote:"",records:[],applies:[]},
   {id:"T20210045",name:"陈十三",college:"信息科学与工程学院",politics:7,skill:6,elective:4,total:17,status:"挂职期间不预警",kind:"exempt",assess:"不予考核",
     exempt:"校外挂职不予考核：2026-03-01 至 2026-06-30。该时段不参与达标判断，也不进入首页学分提醒。",
-    trainings:[{name:"新入职辅导员上岗培训",start:"2026-03-12",org:"学生工作部",end:"2026-03-14",unit:"—",credit:4,level:"校内",hours:"—",nature:"必修",detail:"业务精进 · 青苗阶段（工作年限1年以下）",href:"training-detail.html"}],
+    trainings:[{name:"新入职辅导员上岗培训",start:"2026-03-12",teacher:"张明辉",end:"2026-03-14",unit:"—",credit:4,level:"校内",hours:"—",nature:"必修",detail:"业务精进 · 青苗阶段（工作年限1年以下）",href:"training-detail.html"}],
     trainNote:"陈十三在该培训活动的参训名单里，活动学分为 4。学分记录没有把他记成「培训活动」来源，这 4 分没有加进上方总分。",
     records:[{date:"2026-03-20",name:"理论素养培训",nature:"必修",cat:"政治素养 · 理论素养培训",credit:3,source:"后台录入",href:"credit-record-detail.html#5"}],
     applies:[{date:"2026-06-03",name:"心理案例督导",cat:"校内培训实践",credit:0.5,status:"待审核"}]},
@@ -385,7 +328,7 @@ function render(id){
     tb.innerHTML = '<tr><td class="empty" colspan="9">暂无培训活动</td></tr>';
   } else {
     tb.innerHTML = p.trainings.map(function (t, i) {
-      return "<tr><td>" + (i + 1) + "</td><td>" + esc(t.name) + "</td><td>" + esc(t.start) + "</td><td>" + esc(t.org) + "</td><td>" + esc(t.end) + "</td><td>" + esc(t.credit) + "</td><td>" + esc(t.level) + "</td><td class=\"nature\">" + esc(t.nature) + "<div class=\"map-note\">" + esc(t.detail) + "</div></td><td><a class=\"op\" href=\"" + esc(t.href) + "\">详情</a></td></tr>";
+      return "<tr><td>" + (i + 1) + "</td><td>" + esc(t.name) + "</td><td>" + esc(t.start) + "</td><td>" + esc(t.teacher) + "</td><td>" + esc(t.end) + "</td><td>" + esc(t.credit) + "</td><td>" + esc(t.level) + "</td><td class=\"nature\">" + esc(t.nature) + "<div class=\"map-note\">" + esc(t.detail) + "</div></td><td><a class=\"op\" href=\"" + esc(t.href) + "\">详情</a></td></tr>";
     }).join("");
   }
   document.getElementById("train-note").textContent = p.trainNote || "";
@@ -434,8 +377,10 @@ document.querySelectorAll(".subtab").forEach(function (btn) {
   btn.addEventListener("click", function () {
     document.querySelectorAll(".subtab").forEach(function (el) { el.classList.remove("on"); });
     btn.classList.add("on");
-    document.getElementById("panel-train").hidden = btn.getAttribute("data-panel") !== "panel-train";
-    document.getElementById("panel-adv").hidden = btn.getAttribute("data-panel") !== "panel-adv";
+    var train = document.getElementById("panel-train");
+    var adv = document.getElementById("panel-adv");
+    if (train) train.hidden = btn.getAttribute("data-panel") !== "panel-train";
+    if (adv) adv.hidden = btn.getAttribute("data-panel") !== "panel-adv";
   });
 });
 var initial = new URLSearchParams(location.search).get("person") || "T20180012";
