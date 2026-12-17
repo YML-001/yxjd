@@ -209,26 +209,34 @@ a.op-link:hover,button.op-link:hover{color:#2378ad !important}
 .file-item{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#fff;border:1px solid #c7e1f0;border-radius:6px;margin-bottom:8px;font-size:13px;color:#1e323f}
 .file-item i{color:#2a8dc7}
 .img-placeholder{width:72px;height:72px;background:#fff;border:1px dashed #c7e1f0;border-radius:6px;color:#627079}
-.std-tree{background:#fff;border:1px solid #d6eaf9;border-radius:6px}
-.std-node{border-top:1px solid #e7f2f8}
-.std-tree>.std-node:first-child{border-top:none}
-.std-node>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:46px;padding:8px 16px;user-select:none}
+.std-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.std-head h2{font-size:18px;font-weight:700;color:#1e323f;white-space:nowrap}
+.std-pill{display:inline-flex;align-items:center;background:#e3f1f9;color:#3087cc;border-radius:4px;padding:3px 10px;font-size:12px;line-height:1.5}
+.std-actions{margin-left:auto;display:flex;gap:9px}
+.btn-line{height:40px;padding:0 20px;border:1px solid #2a8dc7;background:#fff;color:#2a8dc7;border-radius:4px;font-size:16px;gap:4px}
+.btn-line:hover{background:#f3f9fd}
+.std-tree{display:flex;flex-direction:column;gap:12px;background:transparent;border:none}
+.std-node{border:1px solid #c7e1f0;border-radius:8px;overflow:hidden;background:#fff}
+.std-node>summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:16px;padding:12px 16px;background:#fafafa;user-select:none}
 .std-node>summary::-webkit-details-marker{display:none}
-.std-node>summary:hover{background:#f3f9fd}
-.std-node .chev{width:14px;flex:none;text-align:center;color:#2a8dc7;font-size:12px;transition:transform .15s ease}
-.std-node[open]>.std-node-h .chev,.std-node[open]>summary .chev{transform:rotate(90deg)}
-.std-title{font-weight:600;color:#1f2d3d}
-.std-count{margin-left:auto;font-style:normal;font-weight:400;font-size:12px;color:#7f93a3;white-space:nowrap}
-.std-note{margin:0 16px 8px 38px;font-size:12px;line-height:1.7;color:#7f93a3}
-.std-branch{margin:0 0 8px 27px;border-left:1px solid #d6eaf9}
-.std-branch>.std-node{border-top:none}
-.std-branch>.std-node>summary{min-height:40px;padding-left:12px}
-.std-leaf{display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 16px 6px 38px}
-.std-branch .std-leaf{padding-left:26px}
-.std-leaf>span{min-width:8em;color:rgba(0,0,0,.85)}
-.std-leaf>em{font-style:normal;font-size:12px;color:#8aa0b0}
-.std-leaf input{width:120px;height:32px;margin-left:auto;padding:0 10px;border:1px solid #d9d9d9;border-radius:3px;font-size:14px;font-family:inherit;color:rgba(0,0,0,.85);background:#fff}
+.std-ico{width:24px;height:24px;flex:none;color:#3087cc;font-size:22px;line-height:24px}
+.std-node[open]>summary .std-ico{transform:none}
+.std-node:not([open])>summary .std-ico{transform:rotate(-90deg)}
+.std-main{min-width:0;display:flex;flex-direction:column;gap:8px}
+.std-line{display:flex;align-items:center;gap:12px}
+.std-title{font-size:18px;font-weight:700;color:#3c444f}
+.std-node .std-node .std-title{font-size:16px;font-weight:400}
+.std-note{margin:0;font-size:14px;line-height:1.6;color:#979fa6}
+.std-body{padding:16px 16px 16px 56px;display:flex;flex-direction:column;gap:16px}
+.std-node .std-node{border:none;border-radius:0;background:transparent}
+.std-node .std-node>summary{background:transparent;padding:0}
+.std-leaves{display:flex;flex-direction:column;gap:8px;padding-left:40px}
+.std-leaf{display:flex;align-items:center;gap:12px;min-height:40px}
+.std-leaf>span{width:204px;flex:none;font-size:16px;color:#3c444f}
+.std-leaf>em{font-style:normal}
+.std-leaf input{width:80px;height:40px;padding:0 8px;border:1px solid #c7e1f0;border-radius:4px;font-size:16px;color:#3c444f;background:#fff;font-family:inherit}
 .std-leaf input:focus{outline:none;border-color:#2a8dc7;box-shadow:0 0 0 2px rgba(42,141,199,.15)}
+.std-rule{height:1px;background:#e7eef3;border:none;margin:0}
 
 .ni-drop{margin:2px 8px}
 .ni-sum{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px 16px;border-radius:4px;color:rgba(255,255,255,.95);font-size:13px}
@@ -257,14 +265,12 @@ a.op-link:hover,button.op-link:hover{color:#2378ad !important}
   <div class="main">
     <div class="topbar"><h1>培训学分管理</h1><div class="t-user"><span>辅导员研修中心管理员</span><div class="t-avatar"><i class="fa-solid fa-user"></i></div></div></div>
     
-      <div class="sh">
-        <div>
-          <h2>学分标准</h2>
-          <div class="sh-sub">点击分类逐级展开后修改学分。辅导员选择转换类型后，申请学分按对应计分项回显。</div>
-        </div>
-        <div style="display:flex;gap:8px">
-          <button type="button" class="btn btn-o" id="rule-reset">恢复默认</button>
-          <button type="button" class="btn btn-p" id="rule-save">保存</button>
+      <div class="std-head">
+        <h2>学分标准</h2>
+        <span class="std-pill">点击分类逐级展开后修改学分。辅导员选择转换类型后，申请学分按对应计分项回显。</span>
+        <div class="std-actions">
+          <button type="button" class="btn btn-line" id="rule-reset"><i class="fa-solid fa-rotate-left"></i>恢复默认</button>
+          <button type="button" class="btn btn-line" id="rule-save"><i class="fa-solid fa-floppy-disk"></i>保存</button>
         </div>
       </div>
       <p id="rule-msg" class="mini" style="display:none;margin:0 0 12px"></p>
@@ -291,7 +297,7 @@ a.op-link:hover,button.op-link:hover{color:#2378ad !important}
   }
   function capText(group) {
     var cap = rules[group.key].cap || 0;
-    return cap ? '年度上限 ' + cap + ' 分' : '不设年度上限';
+    return cap ? '年度上限' + cap + '分' : '不设年度上限';
   }
   function leaf(groupKey, path, label) {
     var value = api.getPath(rules, groupKey + '.' + path);
@@ -299,10 +305,10 @@ a.op-link:hover,button.op-link:hover{color:#2378ad !important}
   }
   function capLeaf(group) {
     var cap = rules[group.key].cap || 0;
-    return '<label class="std-leaf std-cap"><span>年度上限</span><em>填 0 表示不设上限</em><input data-cap="' + group.key + '" type="number" min="0" step="0.5" value="' + cap + '"></label>';
+    return '<label class="std-leaf std-cap"><span>年度上限</span><em class="std-pill">填 0 表示不设上限</em><input data-cap="' + group.key + '" type="number" min="0" step="0.5" value="' + cap + '"></label>';
   }
-  function node(id, title, meta, inner) {
-    return '<details class="std-node" data-node="' + id + '"><summary><i class="fa-solid fa-caret-right chev"></i><span class="std-title">' + title + '</span><em class="std-count">' + meta + '</em></summary>' + inner + '</details>';
+  function node(id, title, meta, inner, open) {
+    return '<details class="std-node" data-node="' + id + '"' + (open ? ' open' : '') + '><summary><i class="fa-solid fa-circle-chevron-down std-ico"></i><span class="std-main"><span class="std-line"><span class="std-title">' + title + '</span>' + (meta ? '<em class="std-pill">' + meta + '</em>' : '') + '</span></span></summary>' + inner + '</details>';
   }
   function shortName(label) {
     var parts = label.split(' · ');
@@ -315,17 +321,21 @@ a.op-link:hover,button.op-link:hover{color:#2378ad !important}
       if (group.key === 'research') {
         var papers = group.rows.filter(function (row) { return row[0].indexOf('paper.') === 0; });
         var projects = group.rows.filter(function (row) { return row[0].indexOf('project.') === 0; });
-        inner = '<p class="std-note">' + group.note + '</p><div class="std-branch">'
-          + node(group.key + '.paper', '论文', papers.length + ' 项', papers.map(function (row) { return leaf(group.key, row[0], shortName(row[1])); }).join(''))
-          + node(group.key + '.project', '项目', projects.length + ' 项', projects.map(function (row) { return leaf(group.key, row[0], shortName(row[1])); }).join(''))
+        var paperOpen = opened.indexOf(group.key + '.paper') !== -1 || opened.length === 0;
+        inner = '<div class="std-body">'
+          + node(group.key + '.paper', '论文', papers.length + '项', '<div class="std-leaves">' + papers.map(function (row) { return leaf(group.key, row[0], shortName(row[1])); }).join('') + '</div>', paperOpen)
+          + '<hr class="std-rule">'
+          + node(group.key + '.project', '项目', projects.length + '项', '<div class="std-leaves">' + projects.map(function (row) { return leaf(group.key, row[0], shortName(row[1])); }).join('') + '</div>', opened.indexOf(group.key + '.project') !== -1)
+          + '<hr class="std-rule">'
           + capLeaf(group)
           + '</div>';
       } else {
-        inner = '<p class="std-note">' + group.note + '</p>'
+        inner = '<div class="std-body"><div class="std-leaves">'
           + group.rows.map(function (row) { return leaf(group.key, row[0], row[1]); }).join('')
-          + capLeaf(group);
+          + '</div>' + capLeaf(group) + '</div>';
       }
-      return node(group.key, group.title, capText(group), inner);
+      var groupOpen = opened.indexOf(group.key) !== -1 || (opened.length === 0 && group.key === 'research');
+      return '<details class="std-node" data-node="' + group.key + '"' + (groupOpen ? ' open' : '') + '><summary><i class="fa-solid fa-circle-chevron-down std-ico"></i><span class="std-main"><span class="std-line"><span class="std-title">' + group.title + '</span><em class="std-pill">' + capText(group) + '</em></span><span class="std-note">' + group.note + '</span></span></summary>' + inner + '</details>';
     }).join('');
     opened.forEach(function (id) {
       var el = box.querySelector('details[data-node="' + id + '"]');

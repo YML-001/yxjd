@@ -189,6 +189,41 @@ a.op-link:hover,button.op-link:hover{color:#2378ad !important}
 .ni-sub-a{display:block;margin:2px 0;padding:8px 12px 8px 46px;border-radius:4px;color:rgba(255,255,255,.95);font-size:13px}
 .ni-sub-a:hover{background:rgba(255,255,255,.12);color:#fff}
 .ni-sub-a.on{background:rgba(255,255,255,.22);color:#fff;font-weight:600}
+
+/* yxjd-form-skin：对齐正式环境新增弹窗 */
+.modal .fg{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin:0;border:1px solid #c7e1f0;border-radius:4px;overflow:hidden}
+.modal .fd{grid-column:span 3;min-width:0;display:flex;flex-direction:column;gap:6px;margin:0;padding:10px 12px;border:0;border-right:1px solid #c7e1f0;border-bottom:1px solid #c7e1f0;background:linear-gradient(180deg,#edf8ff 0%,#fff 60%);box-sizing:border-box;min-height:82px}
+.modal .fd.third{grid-column:span 2}
+.modal .fd.full{grid-column:1 / -1}
+.modal .fd>label{display:flex;align-items:center;font-size:14px;font-weight:400;color:#627079;line-height:22px;margin:0}
+.modal .fd>label .req{order:-1;color:#f43f51;margin:0 2px 0 0}
+.modal .fd input:not([type="radio"]):not([type="checkbox"]),.modal .fd select,.modal .fd textarea{width:100%;height:40px;padding:0 10px;border:1px solid #c7e1f0;border-radius:4px;font-size:14px;background:#fff;color:#3c444f;font-family:inherit;box-sizing:border-box}
+.modal .fd textarea{height:auto;min-height:110px;padding:8px 10px 24px;resize:none}
+.modal .fd input[readonly]{background:#f5f7fa;color:#a8abb2}
+.modal .fd input:focus,.modal .fd select:focus,.modal .fd textarea:focus{outline:none;border-color:#2a8dc7;box-shadow:none}
+.modal .fd .ht{font-size:12px;color:#909399;margin:0}
+.modal .fg.line-form{display:block;border:none;overflow:visible;background:transparent}
+.modal .fg.line-form .fd{flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:0 12px;grid-column:auto;min-height:0;margin:0 0 18px;padding:0;border:none;background:none}
+.modal .fg.line-form .fd.full{grid-column:auto}
+.modal .fg.line-form .fd>label{width:120px;flex:none;justify-content:flex-end;line-height:32px;white-space:nowrap}
+.modal .fg.line-form .fd>input,.modal .fg.line-form .fd>select,.modal .fg.line-form .fd>textarea{flex:1;width:auto;height:32px;border-color:#dcdfe6;border-radius:4px}
+.modal .fg.line-form .fd>textarea{height:auto;min-height:72px}
+.modal .fg.line-form .fd>.uz,.modal .fg.line-form .fd>.alert{flex:1;min-width:0}
+.modal .fg.line-form .fd .ht{flex:1 1 100%;margin:2px 0 0 132px}
+.modal .sheet-sec{margin:12px 0 8px}
+.modal .sheet-sec h3,.modal h3{display:block !important;font-size:15px !important;font-weight:600 !important;color:#1e323f !important;margin:0 0 8px !important}
+.modal .sheet-sec h3:after{display:none}
+.modal .person-grid{display:flex;align-items:stretch;gap:0;margin:0;border:1px solid #c7e1f0;border-radius:4px;overflow:hidden}
+.modal .person-grid .fd{flex:1 1 0}
+.modal .person-grid>.btn{align-self:center;margin:0 12px;flex:none;height:32px}
+.modal .radio-g{display:flex;align-items:center;gap:40px;height:40px}
+.modal .radio-g label{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:#1e323f}
+.modal .radio-g input{width:16px;height:16px;accent-color:#3087cc;flex:none}
+.modal .teacher-pick{min-height:40px;border:1px solid #c7e1f0;border-radius:4px;background:#fff}
+.modal .teacher-pick input{height:28px !important;border:none !important;box-shadow:none !important;padding:0 4px !important}
+.modal .word-count{position:absolute;right:22px;bottom:18px;font-size:12px;color:#909399;pointer-events:none}
+.modal .fd{position:relative}
+.modal:has(.line-form){width:min(760px,100%)}
 </style>
 </head>
 <body>

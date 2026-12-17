@@ -171,6 +171,18 @@ a.op-link:hover,button.op-link:hover{color:#2378ad !important}
 .ni-sub-a{display:block;margin:2px 0;padding:8px 12px 8px 46px;border-radius:4px;color:rgba(255,255,255,.95);font-size:13px}
 .ni-sub-a:hover{background:rgba(255,255,255,.12);color:#fff}
 .ni-sub-a.on{background:rgba(255,255,255,.22);color:#fff;font-weight:600}
+
+.sheet-h h2{font-size:18px;font-weight:700;color:#1e323f;line-height:28px;margin:0}
+.sheet-sec{margin-bottom:20px}
+.sheet-sec h3{display:inline-flex;flex-direction:column;align-items:center;font-size:18px;font-weight:700;color:#1e323f;margin:0 0 10px}
+.sheet-sec h3:after{content:"";width:32px;height:4px;margin-top:-2px;border-radius:2px;background:linear-gradient(90deg,#ff8d9a,#ffd5db)}
+.sheet-row{display:flex}
+.sheet-cell{flex:1;min-width:0;margin-right:-1px;border:1px solid #c7e1f0;background:linear-gradient(180deg,#edf8ff 8%,#fff 72%);padding:10px;min-height:86px}
+.sheet-cell.wide{flex:2.2}
+.sheet-cell span{display:block;color:#627079;font-size:16px;line-height:22px}
+.sheet-cell b{display:block;margin-top:10px;color:#1e323f;font-size:16px;line-height:22px;font-weight:700}
+.sheet-cell input,.sheet-cell select{width:100%;height:40px;margin-top:4px;border:1px solid #c7e1f0;border-radius:4px;padding:0 8px;font-size:16px;background:#fff;color:#3c444f;font-family:inherit}
+
 </style>
 </head>
 <body>
@@ -204,64 +216,27 @@ a.op-link:hover,button.op-link:hover{color:#2378ad !important}
         <span>项目详情</span>
       </div>
       <div class="modal-mask"><div class="modal"><div class="dc">
-        <div class="dc-h">
-          <div class="dc-av" style="background:#d1fae5;color:#059669">
-            <i class="fa-solid fa-diagram-project"></i>
-          </div>
-          <div style="flex:1;min-width:0">
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-              <span style="font-size:18px;font-weight:700">新时代高校辅导员核心素养研究</span>
-              <span class="badge b-rd">国家级</span>
-            </div>
-          </div>
-        <a class="modal-x" href="college-projects-projects.html" title="关闭">×</a></div>
+        <div class="dc-h sheet-h">
+          <h2>项目详情</h2>
+          <a class="modal-x" href="college-projects-projects.html" title="关闭">×</a></div>
         <div class="dc-b">
-          <div class="dl-grid">
-            <div class="dl-full">
-              <div class="dl-label">项目名称</div>
-              <div class="dl-val">新时代高校辅导员核心素养研究</div>
-            </div>
-            <div>
-              <div class="dl-label">项目级别</div>
-              <div class="dl-val">国家级</div>
-            </div>
-            <div>
-              <div class="dl-label">项目编号</div>
-              <div class="dl-val">BEA250123</div>
-            </div>
-            <div>
-              <div class="dl-label">批准部门</div>
-              <div class="dl-val">教育部</div>
-            </div>
-            <div>
-              <div class="dl-label">起始时间</div>
-              <div class="dl-val">2025-01-01</div>
-            </div>
-            <div>
-              <div class="dl-label">结束时间</div>
-              <div class="dl-val">2027-12-31</div>
-            </div>
-            <div>
-              <div class="dl-label">实到经费</div>
-              <div class="dl-val">20万元</div>
-            </div>
-            <div>
-              <div class="dl-label">本人位次</div>
-              <div class="dl-val">主持</div>
-            </div>
-            <div>
-              <div class="dl-label">上传人</div>
-              <div class="dl-val">王建国</div>
-            </div>
-            <div>
-              <div class="dl-label">工号</div>
-              <div class="dl-val">T20160078</div>
-            </div>
-            <div>
-              <div class="dl-label">上传时间</div>
-              <div class="dl-val">2025-01-05</div>
-            </div>
-          </div>
+          <section class="sheet-sec"><h3>项目概况</h3><div class="sheet-row">
+            <div class="sheet-cell wide"><span>项目名称</span><b>新时代高校辅导员核心素养研究</b></div>
+            <div class="sheet-cell"><span>项目级别</span><b>国家级</b></div>
+            <div class="sheet-cell"><span>项目编号</span><b>BEA250123</b></div>
+          </div></section>
+          <section class="sheet-sec"><h3>执行信息</h3><div class="sheet-row">
+            <div class="sheet-cell"><span>批准部门</span><b>教育部</b></div>
+            <div class="sheet-cell"><span>起始时间</span><b>2025-01-01</b></div>
+            <div class="sheet-cell"><span>结束时间</span><b>2027-12-31</b></div>
+            <div class="sheet-cell"><span>实到经费</span><b>20万元</b></div>
+          </div></section>
+          <section class="sheet-sec"><h3>上传记录</h3><div class="sheet-row">
+            <div class="sheet-cell"><span>本人位次</span><b>主持</b></div>
+            <div class="sheet-cell"><span>上传人</span><b>王建国</b></div>
+            <div class="sheet-cell"><span>工号</span><b>T20160078</b></div>
+            <div class="sheet-cell"><span>上传时间</span><b>2025-01-05</b></div>
+          </div></section>
         </div>
         <div class="dc-f">
           <a href="college-projects-projects.html" class="btn btn-o">返回列表</a>
